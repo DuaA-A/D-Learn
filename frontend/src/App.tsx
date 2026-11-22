@@ -39,6 +39,7 @@ import Chapter3ReviewBooklet from './Chapter3ReviewBooklet';
 import SprixArrayInteractive from './SprixArrayInteractive';
 import Lesson1BookletPdf from './Lesson1BookletPdf';
 import Lesson2BookletPdf from './Lesson2BookletPdf';
+import PythonReview from './PythonReview';
 
 // ============================================================
 // TYPES
@@ -919,6 +920,14 @@ function StudentDashboard() {
                 >
                   <Award size={15} />
                   <span>{t('Unit 3 Real Quizzes', 'كويزات تفاعلية معتمدة', lang)}</span>
+                </button>
+
+                <button
+                  onClick={() => navigate('/python-review')}
+                  className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 text-white text-xs font-black shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2 cursor-pointer"
+                >
+                  <Code size={15} />
+                  <span>{t('Python Review (Basics→Matrices)', 'مراجعة Python (الأساسيات→المصفوفات)', lang)}</span>
                 </button>
               </div>
             </div>
@@ -3820,6 +3829,7 @@ export default function App() {
               <Route path="/chapter3-quiz" element={<Protected><Chapter3RealQuiz /></Protected>} />
               <Route path="/chapter3-review" element={<Protected><Chapter3ReviewBooklet /></Protected>} />
               <Route path="/sprix-arrays" element={<Protected><SprixArrayInteractive /></Protected>} />
+              <Route path="/python-review" element={<Protected><PythonReview /></Protected>} />
             </Routes>
           </AnimatePresence>
         </div>
