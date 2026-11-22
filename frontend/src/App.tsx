@@ -902,7 +902,7 @@ function StudentDashboard() {
                   className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-teal-600 hover:opacity-95 text-white text-xs font-black shadow-md shadow-sky-600/20 transition-all flex items-center gap-2 cursor-pointer"
                 >
                   <FileText size={15} />
-                  <span>{t('Lesson 3-1 Review Notes', 'ملزمة ونوتات الدرس 3-1', lang)}</span>
+                  <span>{t('Unit 3 Review Notes', 'ملزمة ونوتات الوحدة الثالثة', lang)}</span>
                 </button>
 
                 <button
@@ -910,7 +910,7 @@ function StudentDashboard() {
                   className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:opacity-95 text-white text-xs font-black shadow-md shadow-purple-600/20 transition-all flex items-center gap-2 cursor-pointer"
                 >
                   <Shield size={15} />
-                  <span>{t('Ministry Practice Bank', 'بنك أسئلة الوزارة للدرس 3-1', lang)}</span>
+                  <span>{t('Ministry Practice Bank', 'بنك أسئلة الوزارة للوحدة 3', lang)}</span>
                 </button>
 
                 <button
@@ -918,7 +918,7 @@ function StudentDashboard() {
                   className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:opacity-95 text-white text-xs font-black shadow-md shadow-amber-600/20 transition-all flex items-center gap-2 cursor-pointer"
                 >
                   <Award size={15} />
-                  <span>{t('Real Quiz — Lesson 3-1', 'كويز تفاعلي — الدرس 3-1', lang)}</span>
+                  <span>{t('Unit 3 Real Quizzes', 'كويزات تفاعلية معتمدة', lang)}</span>
                 </button>
               </div>
             </div>
@@ -958,19 +958,19 @@ function StudentDashboard() {
 
                     <div className="p-4 bg-slate-50 border-t border-slate-100 flex items-center gap-2">
                       <button
-                        onClick={() => navigate('/chapter3-review')}
+                        onClick={() => navigate(`/chapter3-review?lesson=${lesson.lesson_number}`)}
                         className="flex-1 py-2.5 rounded-xl text-xs font-bold transition-all bg-sky-600 hover:bg-sky-500 text-white shadow-xs cursor-pointer text-center"
                       >
                         {t('Notes & Review', 'شرح ونوتس', lang)}
                       </button>
                       <button
-                        onClick={() => navigate('/chapter3-practice')}
+                        onClick={() => navigate(`/chapter3-practice?lesson=${lesson.lesson_number}`)}
                         className="flex-1 py-2.5 rounded-xl text-xs font-bold transition-all bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 cursor-pointer text-center"
                       >
                         {t('Practice', 'تدريبات', lang)}
                       </button>
                       <button
-                        onClick={() => navigate('/chapter3-quiz')}
+                        onClick={() => navigate(`/chapter3-quiz?lesson=${lesson.lesson_number}`)}
                         className="flex-1 py-2.5 rounded-xl text-xs font-bold transition-all bg-slate-900 hover:bg-slate-800 text-white cursor-pointer text-center"
                       >
                         {t('Quiz', 'كويز', lang)}

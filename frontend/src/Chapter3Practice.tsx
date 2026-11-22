@@ -1,14 +1,59 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AppContext } from './App';
 import { CH3_L1_PRACTICE_QUESTIONS } from './ch3_lesson1_practice_data';
+import { CH3_L2_PRACTICE_QUESTIONS } from './ch3_lesson2_practice_data';
+import { CH3_L3_PRACTICE_QUESTIONS } from './ch3_lesson3_practice_data';
 
 const t = (en: string, ar: string, lang: string) => (lang === 'ar' ? ar : en);
 const dir = (lang: string) => (lang === 'ar' ? 'rtl' : 'ltr');
 
+type LessonFilter = 'ALL' | '3-1' | '3-2' | '3-3';
+
+const LESSON_DESCRIPTIONS = {
+  ALL: {
+    title_ar: 'تدريبات وتقييمات الوحدة الثالثة كاملة: تطبيقات الويب',
+    title_en: 'Unit 3 Full Practice: Web Applications',
+    subtitle_ar: 'بنك تدريبات شامل يجمع جميع مهام الوزارة الأدائية والواجبات المنزلية ونماذج التقييم الأسبوعي (A، B، C) للدروس 3-1، 3-2، و3-3 بنماذج إجابة معتمدة.',
+    subtitle_en: 'Comprehensive practice bank combining all official classroom tasks, homework, and weekly assessments (A, B, C) for Lessons 3-1, 3-2, and 3-3.',
+  },
+  '3-1': {
+    title_ar: 'تدريبات وتقييمات الوحدة الثالثة · الدرس 3-1: البنية العامة لتطبيقات الويب',
+    title_en: 'Unit 3 · Lesson 3-1 Practice: Web Applications Structure',
+    subtitle_ar: 'جميع أسئلة كتاب التقييمات والأداءات الصفية والمنزلية ونماذج التقييم الأسبوعي من ص 48 إلى ص 52 بنماذج إجابة معتمدة.',
+    subtitle_en: 'All official classroom tasks, homework, and weekly assessments from pages 48 to 52 with certified answers.',
+  },
+  '3-2': {
+    title_ar: 'تدريبات وتقييمات الوحدة الثالثة · الدرس 3-2: طرق اتصال تطبيقات الويب',
+    title_en: 'Unit 3 · Lesson 3-2 Practice: Web Communication Methods',
+    subtitle_ar: 'جميع أسئلة كتاب التقييمات والأداءات الصفية والمنزلية ونماذج التقييم الأسبوعي من ص 53 إلى ص 57 (العميل والخادم، HTTPS، وGET/POST).',
+    subtitle_en: 'All official classroom tasks, homework, and weekly assessments from pages 53 to 57 (Client-Server, HTTPS, GET/POST).',
+  },
+  '3-3': {
+    title_ar: 'تدريبات وتقييمات الوحدة الثالثة · الدرس 3-3: أساسيات تقنية الواجهة الأمامية',
+    title_en: 'Unit 3 · Lesson 3-3 Practice: Frontend Technology Fundamentals',
+    subtitle_ar: 'جميع أسئلة كتاب التقييمات والأداءات الصفية والمنزلية ونماذج التقييم الأسبوعي من ص 58 إلى ص 62 (HTML الدلالية، التصميم المتجاوب، وأطر العمل).',
+    subtitle_en: 'All official classroom tasks, homework, and weekly assessments from pages 58 to 62 (Semantic HTML, Responsive Design, Frameworks).',
+  },
+};
+
 export default function Chapter3Practice() {
   const { lang } = React.useContext(AppContext);
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const paramLesson = searchParams.get('lesson');
+  const initialLesson: LessonFilter =
+    paramLesson === '3-1' || paramLesson === '3-2' || paramLesson === '3-3' ? paramLesson : 'ALL';
+  const [lessonFilter, setLessonFilter] = useState<LessonFilter>(initialLesson);
+
+  useEffect(() => {
+    if (paramLesson === '3-1' || paramLesson === '3-2' || paramLesson === '3-3') {
+      setLessonFilter(paramLesson);
+    } else if (!paramLesson) {
+      setLessonFilter('ALL');
+    }
+  }, [paramLesson]);
 
   const [typeFilter, setTypeFilter] = useState<'ALL' | 'MCQ' | 'WRITTEN'>('ALL');
   const [difficultyFilter, setDifficultyFilter] = useState<'ALL' | 'EASY' | 'MEDIUM' | 'HARD'>('ALL');
@@ -19,7 +64,22 @@ export default function Chapter3Practice() {
   // Revealed model answers for written questions
   const [revealedWritten, setRevealedWritten] = useState<Record<string, boolean>>({});
 
-  const filteredQuestions = CH3_L1_PRACTICE_QUESTIONS.filter(q => {
+  const allQuestions = [
+    ...CH3_L1_PRACTICE_QUESTIONS,
+    ...CH3_L2_PRACTICE_QUESTIONS,
+    ...CH3_L3_PRACTICE_QUESTIONS,
+  ];
+
+  const lessonQuestions =
+    lessonFilter === 'ALL'
+      ? allQuestions
+      : lessonFilter === '3-1'
+      ? CH3_L1_PRACTICE_QUESTIONS
+      : lessonFilter === '3-2'
+      ? CH3_L2_PRACTICE_QUESTIONS
+      : CH3_L3_PRACTICE_QUESTIONS;
+
+  const filteredQuestions = lessonQuestions.filter(q => {
     if (typeFilter !== 'ALL' && q.type !== typeFilter) return false;
     if (difficultyFilter !== 'ALL' && q.difficulty !== difficultyFilter) return false;
     if (search.trim() !== '') {
@@ -31,8 +91,20 @@ export default function Chapter3Practice() {
     return true;
   });
 
-  const mcqCount = CH3_L1_PRACTICE_QUESTIONS.filter(q => q.type === 'MCQ').length;
-  const writtenCount = CH3_L1_PRACTICE_QUESTIONS.filter(q => q.type === 'WRITTEN').length;
+  const mcqCount = lessonQuestions.filter(q => q.type === 'MCQ').length;
+  const writtenCount = lessonQuestions.filter(q => q.type === 'WRITTEN').length;
+
+  const handleSelectLesson = (lKey: LessonFilter) => {
+    setLessonFilter(lKey);
+    if (lKey === 'ALL') {
+      searchParams.delete('lesson');
+      setSearchParams(searchParams);
+    } else {
+      setSearchParams({ lesson: lKey });
+    }
+  };
+
+  const activeMeta = LESSON_DESCRIPTIONS[lessonFilter];
 
   return (
     <div className="min-h-screen bg-slate-50 text-primary-navy pb-24" dir={dir(lang)}>
@@ -49,13 +121,13 @@ export default function Chapter3Practice() {
 
             <div className="flex items-center gap-2">
               <button
-                onClick={() => navigate('/chapter3-review')}
+                onClick={() => navigate(`/chapter3-review${lessonFilter !== 'ALL' ? `?lesson=${lessonFilter}` : ''}`)}
                 className="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-black text-white transition-all shadow-sm cursor-pointer"
               >
                 {t('Study Notes & Review', 'ملزمة ونوتات الشرح', lang)}
               </button>
               <button
-                onClick={() => navigate('/chapter3-quiz')}
+                onClick={() => navigate(`/chapter3-quiz${lessonFilter !== 'ALL' ? `?lesson=${lessonFilter}` : ''}`)}
                 className="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 cursor-pointer"
               >
                 {t('Take Quiz', 'بدء الكويز', lang)}
@@ -67,19 +139,15 @@ export default function Chapter3Practice() {
             {t('Official Ministry Practice Bank', 'بنك أسئلة وتدريبات الوزارة الرسمية', lang)}
           </span>
           <h1 className="text-xl sm:text-3xl font-black mb-2 tracking-tight">
-            {t('Unit 3 · Lesson 3-1 Practice & Assessments', 'تدريبات وتقييمات الوحدة الثالثة · الدرس 3-1', lang)}
+            {lang === 'ar' ? activeMeta.title_ar : activeMeta.title_en}
           </h1>
           <p className="text-slate-300 text-xs sm:text-sm font-medium max-w-2xl leading-relaxed">
-            {t(
-              'All official classroom tasks, homeworks, and weekly assessment models (A, B, C) from pages 48 to 52 with certified model answers.',
-              'جميع أسئلة كتاب التقييمات والأداءات الصفية والمنزلية ونماذج التقييم الأسبوعي (A، B، C) من ص 48 إلى ص 52 بنماذج إجابة واقعية ومعتمدة.',
-              lang
-            )}
+            {lang === 'ar' ? activeMeta.subtitle_ar : activeMeta.subtitle_en}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 mt-4 text-xs font-bold text-slate-300">
             <span className="bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700">
-              {CH3_L1_PRACTICE_QUESTIONS.length} {t('Total Questions', 'سؤال تدريبي', lang)}
+              {lessonQuestions.length} {t('Total Questions in Selection', 'سؤال في هذا القسم', lang)}
             </span>
             <span className="bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700">
               {mcqCount} {t('MCQ Questions', 'سؤال اختيار من متعدد', lang)}
@@ -93,6 +161,53 @@ export default function Chapter3Practice() {
 
       {/* ── TOOLBAR / FILTERS ── */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        {/* Lesson Tabs Strip */}
+        <div className="bg-white rounded-2xl border border-slate-200 p-2 sm:p-2.5 shadow-sm mb-4 flex flex-wrap items-center gap-1.5">
+          <span className="text-xs font-black text-slate-500 px-2">
+            {t('Select Lesson:', 'اختر الدرس:', lang)}
+          </span>
+          <button
+            onClick={() => handleSelectLesson('ALL')}
+            className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+              lessonFilter === 'ALL'
+                ? 'bg-slate-900 text-white shadow-sm'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+            }`}
+          >
+            {t('All Lessons (60 Questions)', 'جميع الدروس (60 سؤالاً)', lang)}
+          </button>
+          <button
+            onClick={() => handleSelectLesson('3-1')}
+            className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+              lessonFilter === '3-1'
+                ? 'bg-sky-700 text-white shadow-sm'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+            }`}
+          >
+            {t('Lesson 3-1: Architecture (20)', 'الدرس 3-1: البنية العامة (20)', lang)}
+          </button>
+          <button
+            onClick={() => handleSelectLesson('3-2')}
+            className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+              lessonFilter === '3-2'
+                ? 'bg-emerald-700 text-white shadow-sm'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+            }`}
+          >
+            {t('Lesson 3-2: Communication (20)', 'الدرس 3-2: طرق الاتصال (20)', lang)}
+          </button>
+          <button
+            onClick={() => handleSelectLesson('3-3')}
+            className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+              lessonFilter === '3-3'
+                ? 'bg-purple-700 text-white shadow-sm'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+            }`}
+          >
+            {t('Lesson 3-3: Frontend Tech (20)', 'الدرس 3-3: تقنية الواجهة (20)', lang)}
+          </button>
+        </div>
+
         <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm mb-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
           {/* Question Type Filter */}
           <div className="flex flex-wrap items-center gap-2">
@@ -104,7 +219,7 @@ export default function Chapter3Practice() {
                   : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
               }`}
             >
-              {t('All Questions', 'كل الأسئلة', lang)} ({CH3_L1_PRACTICE_QUESTIONS.length})
+              {t('All Types', 'كل الأنواع', lang)} ({lessonQuestions.length})
             </button>
             <button
               onClick={() => setTypeFilter('MCQ')}

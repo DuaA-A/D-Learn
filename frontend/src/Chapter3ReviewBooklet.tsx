@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AppContext } from './App';
 import {
   CHAPTER3_L1_REVIEW_FLASHCARDS,
   type ReviewFlashcard,
 } from './ch3_lesson1_review_data';
+import { CHAPTER3_L2_REVIEW_FLASHCARDS } from './ch3_lesson2_review_data';
+import { CHAPTER3_L3_REVIEW_FLASHCARDS } from './ch3_lesson3_review_data';
 
 // ── Translation & Direction ──────────────────────────────────
 const t = (en: string, ar: string, lang: string) => (lang === 'ar' ? ar : en);
@@ -13,6 +15,23 @@ const dir = (lang: string) => (lang === 'ar' ? 'rtl' : 'ltr');
 
 // ── Color Themes per Lesson (Strictly Zero Icons) ────────────
 const LESSON_THEMES = {
+  ALL: {
+    code: 'ALL',
+    badge: 'bg-indigo-100 text-indigo-900 border-indigo-300',
+    border: 'border-indigo-200',
+    activeTab: 'bg-indigo-700 text-white shadow-md shadow-indigo-700/20',
+    cardBorder: 'border-indigo-300 ring-1 ring-indigo-200',
+    accentText: 'text-indigo-700',
+    subtleBg: 'bg-indigo-50/60',
+    boxBorder: 'border-indigo-100',
+    tagBg: 'bg-indigo-100/80 text-indigo-800',
+    name_ar: 'الوحدة الثالثة: تطبيقات الويب كاملة',
+    name_en: 'Unit 3: Full Web Applications',
+    short_ar: 'جميع الدروس (36)',
+    short_en: 'All Lessons (36)',
+    subtitle_ar: 'نوتات وبطاقات مراجعة شاملة لجميع دروس الوحدة الثالثة (الدروس 3-1، 3-2، و3-3) بتنسيق بصري مبسط.',
+    subtitle_en: 'Comprehensive visual review notes covering all lessons in Unit 3 (Lessons 3-1, 3-2, and 3-3).',
+  },
   '3-1': {
     code: '3-1',
     badge: 'bg-sky-100 text-sky-900 border-sky-300',
@@ -25,14 +44,68 @@ const LESSON_THEMES = {
     tagBg: 'bg-sky-100/80 text-sky-800',
     name_ar: 'الدرس 3-1: البنية العامة لتطبيقات الويب',
     name_en: 'Lesson 3-1: Overall Structure of Web Applications',
-    short_ar: 'الدرس 1 (بنية الويب)',
-    short_en: 'Lesson 1 (Web Architecture)',
+    short_ar: 'الدرس 3-1 (بنية الويب)',
+    short_en: 'Lesson 3-1 (Architecture)',
+    subtitle_ar: 'شرح مفهوم تطبيق الويب ونموذج الطبقات الثلاث (أمامية، خلفية، قاعدة بيانات) ودورة تدفق الطلبات.',
+    subtitle_en: 'Web application fundamentals, three-tier architecture, request flow, and official curriculum case studies.',
+  },
+  '3-2': {
+    code: '3-2',
+    badge: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+    border: 'border-emerald-200',
+    activeTab: 'bg-emerald-700 text-white shadow-md shadow-emerald-700/20',
+    cardBorder: 'border-emerald-300 ring-1 ring-emerald-200',
+    accentText: 'text-emerald-700',
+    subtleBg: 'bg-emerald-50/60',
+    boxBorder: 'border-emerald-100',
+    tagBg: 'bg-emerald-100/80 text-emerald-800',
+    name_ar: 'الدرس 3-2: طرق اتصال تطبيقات الويب',
+    name_en: 'Lesson 3-2: Web Application Communication Methods',
+    short_ar: 'الدرس 3-2 (طرق الاتصال)',
+    short_en: 'Lesson 3-2 (Communication)',
+    subtitle_ar: 'نموذج العميل والخادم، تشفير HTTPS وTLS، المقارنة بين GET وPOST، رموز الحالة 200/404/500، والـ API وصيغة JSON.',
+    subtitle_en: 'Client-server model, HTTPS & TLS encryption, GET vs POST comparison, status codes 200/404/500, APIs and JSON.',
+  },
+  '3-3': {
+    code: '3-3',
+    badge: 'bg-purple-100 text-purple-900 border-purple-300',
+    border: 'border-purple-200',
+    activeTab: 'bg-purple-700 text-white shadow-md shadow-purple-700/20',
+    cardBorder: 'border-purple-300 ring-1 ring-purple-200',
+    accentText: 'text-purple-700',
+    subtleBg: 'bg-purple-50/60',
+    boxBorder: 'border-purple-100',
+    tagBg: 'bg-purple-100/80 text-purple-800',
+    name_ar: 'الدرس 3-3: أساسيات تقنية الواجهة الأمامية',
+    name_en: 'Lesson 3-3: Fundamentals of Frontend Technology',
+    short_ar: 'الدرس 3-3 (تقنية الواجهة)',
+    short_en: 'Lesson 3-3 (Frontend Tech)',
+    subtitle_ar: 'ثلاثي الواجهة الأمامية (HTML, CSS, JS)، تشبيه بناء المنزل، وسوم HTML الدلالية، إمكانية الوصول وSEO، التصميم المتجاوب، وأطر العمل.',
+    subtitle_en: 'Frontend trio, building construction analogy, semantic tags, accessibility & SEO, responsive and mobile-first design, React, Vue, Next.js.',
   },
 };
+
+type LessonFilter = 'ALL' | '3-1' | '3-2' | '3-3';
 
 export default function Chapter3ReviewBooklet() {
   const { lang } = React.useContext(AppContext);
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // ── Selected Lesson Filter
+  const paramLesson = searchParams.get('lesson');
+  const initialLesson: LessonFilter =
+    paramLesson === '3-1' || paramLesson === '3-2' || paramLesson === '3-3' ? paramLesson : 'ALL';
+  const [selectedLesson, setSelectedLesson] = useState<LessonFilter>(initialLesson);
+
+  // Sync state if query param changes externally
+  useEffect(() => {
+    if (paramLesson === '3-1' || paramLesson === '3-2' || paramLesson === '3-3') {
+      setSelectedLesson(paramLesson);
+    } else if (!paramLesson) {
+      setSelectedLesson('ALL');
+    }
+  }, [paramLesson]);
 
   // ── Mode: 'SLIDES' (One card at a time with Prev/Next) | 'LIST' (All cards)
   const [viewMode, setViewMode] = useState<'SLIDES' | 'LIST'>('SLIDES');
@@ -46,8 +119,11 @@ export default function Chapter3ReviewBooklet() {
   // ── Mastery Tracking (LocalStorage)
   const [masteredCards, setMasteredCards] = useState<Record<string, boolean>>(() => {
     try {
-      const saved = localStorage.getItem('DLEARN_CH3_L1_FLASHCARDS_MASTERED');
+      const saved = localStorage.getItem('DLEARN_CH3_FLASHCARDS_MASTERED');
       if (saved) return JSON.parse(saved);
+      // Fallback check old key
+      const oldSaved = localStorage.getItem('DLEARN_CH3_L1_FLASHCARDS_MASTERED');
+      if (oldSaved) return JSON.parse(oldSaved);
     } catch { }
     return {};
   });
@@ -56,7 +132,7 @@ export default function Chapter3ReviewBooklet() {
     setMasteredCards(prev => {
       const next = { ...prev, [cardId]: !prev[cardId] };
       try {
-        localStorage.setItem('DLEARN_CH3_L1_FLASHCARDS_MASTERED', JSON.stringify(next));
+        localStorage.setItem('DLEARN_CH3_FLASHCARDS_MASTERED', JSON.stringify(next));
       } catch { }
       return next;
     });
@@ -66,8 +142,35 @@ export default function Chapter3ReviewBooklet() {
     setRevealedAnswers(prev => ({ ...prev, [cardId]: !prev[cardId] }));
   };
 
-  const cards = CHAPTER3_L1_REVIEW_FLASHCARDS;
+  // Derive cards according to selected lesson
+  const allCards = [
+    ...CHAPTER3_L1_REVIEW_FLASHCARDS,
+    ...CHAPTER3_L2_REVIEW_FLASHCARDS,
+    ...CHAPTER3_L3_REVIEW_FLASHCARDS,
+  ];
+
+  const cards: ReviewFlashcard[] =
+    selectedLesson === 'ALL'
+      ? allCards
+      : selectedLesson === '3-1'
+      ? CHAPTER3_L1_REVIEW_FLASHCARDS
+      : selectedLesson === '3-2'
+      ? CHAPTER3_L2_REVIEW_FLASHCARDS
+      : CHAPTER3_L3_REVIEW_FLASHCARDS;
+
   const totalCards = cards.length;
+
+  // Handle lesson change
+  const handleSelectLesson = (lesson: LessonFilter) => {
+    setSelectedLesson(lesson);
+    setCurrentIndex(0);
+    if (lesson === 'ALL') {
+      searchParams.delete('lesson');
+      setSearchParams(searchParams);
+    } else {
+      setSearchParams({ lesson });
+    }
+  };
 
   // Keyboard navigation for Slides mode
   useEffect(() => {
@@ -102,9 +205,10 @@ export default function Chapter3ReviewBooklet() {
 
   // ── Overall Stats
   const totalMastered = cards.filter(c => masteredCards[c.id]).length;
-  const masteryPercentage = Math.round((totalMastered / totalCards) * 100);
+  const masteryPercentage = totalCards > 0 ? Math.round((totalMastered / totalCards) * 100) : 0;
 
   const activeCard: ReviewFlashcard | undefined = cards[currentIndex];
+  const activeTheme = LESSON_THEMES[selectedLesson];
 
   return (
     <div className="min-h-screen bg-slate-50 text-primary-navy pb-24" dir={dir(lang)}>
@@ -130,21 +234,17 @@ export default function Chapter3ReviewBooklet() {
           </div>
 
           <h1 className="text-xl sm:text-3xl font-black mb-2 tracking-tight">
-            {t('Unit 3 · Lesson 3-1: Web Applications Architecture', 'الوحدة الثالثة · الدرس 3-1: البنية العامة لتطبيقات الويب', lang)}
+            {lang === 'ar' ? activeTheme.name_ar : activeTheme.name_en}
           </h1>
           <p className="text-slate-300 text-xs sm:text-sm font-medium max-w-2xl leading-relaxed mb-5">
-            {t(
-              'Easy-to-read structured notes covering web application fundamentals, three-tier architecture, request flow, and official curriculum case studies.',
-              'نوتات وبطاقات مراجعة شاملة ومبسطة للدرس الأول، مرتبة في صفوف متناسقة ومربعات ملونة دلالية لتسريع الفهم والاستيعاب.',
-              lang
-            )}
+            {lang === 'ar' ? activeTheme.subtitle_ar : activeTheme.subtitle_en}
           </p>
 
           {/* Mastery Progress Bar */}
           <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-800/80 border border-slate-700">
             <div className="flex items-center justify-between text-xs font-bold mb-2">
               <span className="text-slate-300">
-                {t('Lesson 3-1 Mastery Progress', 'مؤشر إتقان بطاقات الدرس 3-1', lang)}
+                {t('Mastery Progress', 'مؤشر إتقان البطاقات', lang)} ({lang === 'ar' ? activeTheme.short_ar : activeTheme.short_en})
               </span>
               <span className="text-sky-400 font-mono text-xs sm:text-sm">
                 {totalMastered} / {totalCards} {t('Cards Mastered', 'بطاقة متقنة', lang)} ({masteryPercentage}%)
@@ -160,13 +260,28 @@ export default function Chapter3ReviewBooklet() {
         </div>
       </div>
 
-      {/* ── TOOLBAR: VIEW MODE & CONTROLS ────────────────────── */}
+      {/* ── TOOLBAR: LESSON FILTER & VIEW MODE ────────────────── */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         <div className="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm mb-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <span className="px-3.5 py-1.5 rounded-xl text-xs font-black bg-sky-700 text-white shadow-sm">
-              {lang === 'ar' ? LESSON_THEMES['3-1'].short_ar : LESSON_THEMES['3-1'].short_en} ({totalCards})
-            </span>
+          {/* Lesson Filter Tabs */}
+          <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200 w-full md:w-auto">
+            {(['ALL', '3-1', '3-2', '3-3'] as LessonFilter[]).map(lKey => {
+              const theme = LESSON_THEMES[lKey];
+              const isSelected = selectedLesson === lKey;
+              return (
+                <button
+                  key={lKey}
+                  onClick={() => handleSelectLesson(lKey)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer ${
+                    isSelected
+                      ? theme.activeTab
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+                  }`}
+                >
+                  {lang === 'ar' ? theme.short_ar : theme.short_en}
+                </button>
+              );
+            })}
           </div>
 
           {/* View Mode Switcher */}
@@ -329,15 +444,15 @@ export default function Chapter3ReviewBooklet() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
               <span className="text-[11px] font-black uppercase tracking-wider text-sky-400 block mb-1">
-                {t('Next Step in Lesson 3-1', 'الخطوة التالية في الدرس 3-1', lang)}
+                {t('Next Step in Chapter 3', 'الخطوة التالية في الفصل الثالث', lang)}
               </span>
               <h3 className="text-xl sm:text-2xl font-black mb-1">
                 {t('Practice Questions & Interactive Quiz', 'تدرب على أسئلة الوزارة واختبر مستواك في الكويز', lang)}
               </h3>
               <p className="text-slate-300 text-xs sm:text-sm font-medium max-w-xl">
                 {t(
-                  'Explore all official ministry assessment questions or take the timed 10-question evaluation quiz with instant grading.',
-                  'حل جميع أسئلة التقييمات الأسبوعية والواجبات المنزلية، أو خض الكويز التفاعلي للدرس الأول بنماذج إجابة معتمدة.',
+                  'Explore official ministry assessment questions or take the timed evaluation quiz with instant grading.',
+                  'حل جميع أسئلة التقييمات الأسبوعية والواجبات المنزلية، أو خض الكويز التفاعلي بنماذج إجابة معتمدة.',
                   lang
                 )}
               </p>
@@ -345,14 +460,14 @@ export default function Chapter3ReviewBooklet() {
 
             <div className="flex flex-wrap items-center gap-3">
               <button
-                onClick={() => navigate('/chapter3-quiz')}
+                onClick={() => navigate(`/chapter3-quiz${selectedLesson !== 'ALL' ? `?lesson=${selectedLesson}` : ''}`)}
                 className="px-6 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-teal-400 hover:opacity-95 text-slate-950 font-black text-xs transition-all shadow-lg shadow-sky-500/20 cursor-pointer"
               >
-                {t('Take Lesson 3-1 Quiz', 'بدء كويز الدرس 3-1', lang)}
+                {t('Take Interactive Quiz', 'بدء الكويز التفاعلي', lang)}
               </button>
 
               <button
-                onClick={() => navigate('/chapter3-practice')}
+                onClick={() => navigate(`/chapter3-practice${selectedLesson !== 'ALL' ? `?lesson=${selectedLesson}` : ''}`)}
                 className="px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition-colors border border-slate-700 cursor-pointer"
               >
                 {t('Open Practice Bank', 'فتح بنك التدريبات', lang)}

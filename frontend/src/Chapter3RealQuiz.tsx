@@ -1,30 +1,127 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AppContext } from './App';
 import {
   CH3_L1_QUIZ_MCQS,
   CH3_L1_QUIZ_WRITTEN,
 } from './ch3_lesson1_quiz_data';
+import {
+  CH3_L2_QUIZ_MCQS,
+  CH3_L2_QUIZ_WRITTEN,
+} from './ch3_lesson2_quiz_data';
+import {
+  CH3_L3_QUIZ_MCQS,
+  CH3_L3_QUIZ_WRITTEN,
+} from './ch3_lesson3_quiz_data';
 
 const t = (en: string, ar: string, lang: string) => (lang === 'ar' ? ar : en);
 const dir = (lang: string) => (lang === 'ar' ? 'rtl' : 'ltr');
 
+type QuizLessonScope = '3-1' | '3-2' | '3-3' | 'ALL';
+
+const QUIZ_SCOPE_META = {
+  ALL: {
+    title_ar: 'اختبار تقييم إتقان الوحدة الثالثة كاملة (تطبيقات الويب)',
+    title_en: 'Unit 3 Full Web Applications Mastery Quiz',
+    badge_ar: 'كويز شامل للوحدة الثالثة (30 سؤالاً)',
+    badge_en: 'Comprehensive Unit 3 Quiz (30 Questions)',
+    summary_ar: 'ملخص أداء الوحدة الثالثة كاملة: تطبيقات الويب',
+    summary_en: 'Unit 3 Full Performance Summary',
+    duration: 45 * 60,
+  },
+  '3-1': {
+    title_ar: 'اختبار إتقان: البنية العامة لتطبيقات الويب',
+    title_en: 'Lesson 3-1: Web Applications Structure Quiz',
+    badge_ar: 'كويز تقييم الدرس 3-1 المعتمد',
+    badge_en: 'Lesson 3-1 Real Assessment Quiz',
+    summary_ar: 'ملخص أداء الدرس 3-1: البنية العامة لتطبيقات الويب',
+    summary_en: 'Lesson 3-1 Performance Summary',
+    duration: 20 * 60,
+  },
+  '3-2': {
+    title_ar: 'اختبار إتقان: طرق اتصال تطبيقات الويب',
+    title_en: 'Lesson 3-2: Web Application Communication Methods Quiz',
+    badge_ar: 'كويز تقييم الدرس 3-2 المعتمد',
+    badge_en: 'Lesson 3-2 Real Assessment Quiz',
+    summary_ar: 'ملخص أداء الدرس 3-2: طرق اتصال تطبيقات الويب',
+    summary_en: 'Lesson 3-2 Performance Summary',
+    duration: 20 * 60,
+  },
+  '3-3': {
+    title_ar: 'اختبار إتقان: أساسيات تقنية الواجهة الأمامية',
+    title_en: 'Lesson 3-3: Fundamentals of Frontend Technology Quiz',
+    badge_ar: 'كويز تقييم الدرس 3-3 المعتمد',
+    badge_en: 'Lesson 3-3 Real Assessment Quiz',
+    summary_ar: 'ملخص أداء الدرس 3-3: أساسيات تقنية الواجهة الأمامية',
+    summary_en: 'Lesson 3-3 Performance Summary',
+    duration: 20 * 60,
+  },
+};
+
 export default function Chapter3RealQuiz() {
   const { lang } = React.useContext(AppContext);
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const paramLesson = searchParams.get('lesson');
+  const initialLesson: QuizLessonScope =
+    paramLesson === '3-1' || paramLesson === '3-2' || paramLesson === '3-3' ? paramLesson : '3-1';
+  const [selectedLesson, setSelectedLesson] = useState<QuizLessonScope>(initialLesson);
+
+  const activeMeta = QUIZ_SCOPE_META[selectedLesson];
 
   // ── States ──────────────────────────────────────────────────
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedMcqAnswers, setSelectedMcqAnswers] = useState<Record<string, 'A' | 'B' | 'C' | 'D'>>({});
   const [writtenAnswers, setWrittenAnswers] = useState<Record<string, string>>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [timeLeft, setTimeLeft] = useState(20 * 60); // 20 minutes
+  const [timeLeft, setTimeLeft] = useState(activeMeta.duration);
   const [isTimerRunning, setIsTimerRunning] = useState(true);
 
-  const mcqs = CH3_L1_QUIZ_MCQS;
-  const writtens = CH3_L1_QUIZ_WRITTEN;
+  // Sync state if param changes
+  useEffect(() => {
+    if (paramLesson === '3-1' || paramLesson === '3-2' || paramLesson === '3-3') {
+      setSelectedLesson(paramLesson);
+    } else if (paramLesson === 'ALL') {
+      setSelectedLesson('ALL');
+    }
+  }, [paramLesson]);
+
+  const mcqs =
+    selectedLesson === '3-1'
+      ? CH3_L1_QUIZ_MCQS
+      : selectedLesson === '3-2'
+      ? CH3_L2_QUIZ_MCQS
+      : selectedLesson === '3-3'
+      ? CH3_L3_QUIZ_MCQS
+      : [...CH3_L1_QUIZ_MCQS, ...CH3_L2_QUIZ_MCQS, ...CH3_L3_QUIZ_MCQS];
+
+  const writtens =
+    selectedLesson === '3-1'
+      ? CH3_L1_QUIZ_WRITTEN
+      : selectedLesson === '3-2'
+      ? CH3_L2_QUIZ_WRITTEN
+      : selectedLesson === '3-3'
+      ? CH3_L3_QUIZ_WRITTEN
+      : [...CH3_L1_QUIZ_WRITTEN, ...CH3_L2_QUIZ_WRITTEN, ...CH3_L3_QUIZ_WRITTEN];
+
   const allQuestions = [...mcqs, ...writtens];
   const totalQuestions = allQuestions.length;
+
+  const handleSelectLesson = (lKey: QuizLessonScope) => {
+    setSelectedLesson(lKey);
+    setCurrentQuestionIndex(0);
+    setSelectedMcqAnswers({});
+    setWrittenAnswers({});
+    setIsSubmitted(false);
+    setTimeLeft(QUIZ_SCOPE_META[lKey].duration);
+    setIsTimerRunning(true);
+    if (lKey === 'ALL') {
+      setSearchParams({ lesson: 'ALL' });
+    } else {
+      setSearchParams({ lesson: lKey });
+    }
+  };
 
   // ── Timer Effect ────────────────────────────────────────────
   useEffect(() => {
@@ -61,10 +158,10 @@ export default function Chapter3RealQuiz() {
 
   const mcqScore = calculateMcqScore();
   const totalMcq = mcqs.length;
-  const mcqPct = Math.round((mcqScore / totalMcq) * 100);
+  const mcqPct = totalMcq > 0 ? Math.round((mcqScore / totalMcq) * 100) : 0;
 
   const activeQuestion = allQuestions[currentQuestionIndex];
-  const isMcq = activeQuestion.type === 'MCQ';
+  const isMcq = activeQuestion?.type === 'MCQ';
 
   const answeredCount =
     Object.keys(selectedMcqAnswers).length +
@@ -109,10 +206,10 @@ export default function Chapter3RealQuiz() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-sky-500/10 text-sky-300 border border-sky-500/20 inline-block mb-1.5">
-                {t('Lesson 3-1 Real Assessment Quiz', 'كويز تقييم الدرس 3-1 المعتمد', lang)}
+                {lang === 'ar' ? activeMeta.badge_ar : activeMeta.badge_en}
               </span>
               <h1 className="text-xl sm:text-2xl font-black">
-                {t('The Overall Structure of Web Applications Quiz', 'اختبار إتقان: البنية العامة لتطبيقات الويب', lang)}
+                {lang === 'ar' ? activeMeta.title_ar : activeMeta.title_en}
               </h1>
             </div>
 
@@ -131,6 +228,53 @@ export default function Chapter3RealQuiz() {
 
       {/* ── MAIN CONTENT AREA ── */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+
+        {/* Lesson Scope Selector Strip */}
+        <div className="bg-white rounded-2xl border border-slate-200 p-2 sm:p-2.5 shadow-sm mb-6 flex flex-wrap items-center gap-1.5">
+          <span className="text-xs font-black text-slate-500 px-2">
+            {t('Quiz Scope:', 'نطاق الكويز:', lang)}
+          </span>
+          <button
+            onClick={() => handleSelectLesson('3-1')}
+            className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+              selectedLesson === '3-1'
+                ? 'bg-sky-700 text-white shadow-sm'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+            }`}
+          >
+            {t('Lesson 3-1: Architecture (10 Q)', 'الدرس 3-1: البنية العامة (10 أسئلة)', lang)}
+          </button>
+          <button
+            onClick={() => handleSelectLesson('3-2')}
+            className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+              selectedLesson === '3-2'
+                ? 'bg-emerald-700 text-white shadow-sm'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+            }`}
+          >
+            {t('Lesson 3-2: Communication (10 Q)', 'الدرس 3-2: طرق الاتصال (10 أسئلة)', lang)}
+          </button>
+          <button
+            onClick={() => handleSelectLesson('3-3')}
+            className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+              selectedLesson === '3-3'
+                ? 'bg-purple-700 text-white shadow-sm'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+            }`}
+          >
+            {t('Lesson 3-3: Frontend Tech (10 Q)', 'الدرس 3-3: تقنية الواجهة (10 أسئلة)', lang)}
+          </button>
+          <button
+            onClick={() => handleSelectLesson('ALL')}
+            className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+              selectedLesson === 'ALL'
+                ? 'bg-slate-900 text-white shadow-sm'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+            }`}
+          >
+            {t('Full Unit 3 Quiz (30 Q)', 'كويز شامل للوحدة 3 (30 سؤالاً)', lang)}
+          </button>
+        </div>
 
         {/* ══════════════════════════════════════════════════════ */}
         {/* VIEW 1: ACTIVE QUIZ VIEW (BEFORE SUBMISSION)           */}
@@ -320,7 +464,7 @@ export default function Chapter3RealQuiz() {
                 {t('Quiz Results & Evaluation', 'تقرير نتيجة الاختبار', lang)}
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mb-4">
-                {t('Lesson 3-1 Performance Summary', 'ملخص أداء الدرس 3-1: البنية العامة لتطبيقات الويب', lang)}
+                {lang === 'ar' ? activeMeta.summary_ar : activeMeta.summary_en}
               </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
@@ -354,16 +498,26 @@ export default function Chapter3RealQuiz() {
                     setCurrentQuestionIndex(0);
                     setSelectedMcqAnswers({});
                     setWrittenAnswers({});
-                    setTimeLeft(20 * 60);
+                    setTimeLeft(activeMeta.duration);
+                    setIsTimerRunning(true);
                   }}
                   className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-black shadow-sm cursor-pointer"
                 >
                   {t('Retake Quiz', 'إعادة الاختبار من جديد', lang)}
                 </button>
                 <button
-                  onClick={() => navigate('/chapter3-review')}
+                  onClick={() => navigate(`/chapter3-review${selectedLesson !== 'ALL' ? `?lesson=${selectedLesson}` : ''}`)}
                   className="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-black shadow-sm cursor-pointer"
                 >
+                  {t('Back to Review Notes', 'العودة لملزمة النوتات', lang)}
+                </button>
+                <button
+                  onClick={() => navigate(`/chapter3-practice${selectedLesson !== 'ALL' ? `?lesson=${selectedLesson}` : ''}`)}
+                  className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-700 cursor-pointer"
+                >
+                  {t('Practice Questions Bank', 'بنك أسئلة وتدريبات الوزارة', lang)}
+                </button>
+              </div>
                   {t('Open Lesson Notes', 'فتح ملزمة النوتات للدرس', lang)}
                 </button>
                 <button
