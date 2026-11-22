@@ -1,4 +1,4 @@
-import React, { useState, useContext, useEffect } from 'react';
+import { useState, useContext, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AppContext } from './App';
@@ -8,7 +8,6 @@ import {
   PYTHON_QUIZ_MCQS,
   PYTHON_QUIZ_WRITTEN,
 } from './python_quiz_data';
-import type { PythonQuizMcq, PythonQuizWritten } from './python_quiz_data';
 
 // ── Translation helpers ─────────────────────────────────────
 const t = (en: string, ar: string, lang: string) => (lang === 'ar' ? ar : en);
