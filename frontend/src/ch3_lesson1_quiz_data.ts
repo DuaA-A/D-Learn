@@ -8,7 +8,7 @@
 export interface Ch3QuizMcq {
   id: string;
   type: 'MCQ';
-  lesson: '3-1';
+  lesson: '3-1' | '3-2' | '3-3';
   difficulty: 'MEDIUM' | 'HARD';
   lessonName_ar: string;
   lessonName_en: string;
@@ -26,7 +26,7 @@ export interface Ch3QuizMcq {
 export interface Ch3QuizWritten {
   id: string;
   type: 'WRITTEN';
-  lesson: '3-1';
+  lesson: '3-1' | '3-2' | '3-3';
   difficulty: 'MEDIUM' | 'HARD';
   lessonName_ar: string;
   lessonName_en: string;

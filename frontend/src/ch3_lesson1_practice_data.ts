@@ -7,7 +7,7 @@
 
 export interface Ch3PracticeQuestion {
   id: string;
-  lesson: '3-1';
+  lesson: '3-1' | '3-2' | '3-3';
   type: 'MCQ' | 'WRITTEN';
   difficulty: 'EASY' | 'MEDIUM' | 'HARD';
   source_ar: string;

@@ -28,7 +28,7 @@ export interface ReviewComparisonRow {
 export interface ReviewFlashcard {
   id: string;
   cardNumber: number;
-  lesson: '3-1';
+  lesson: '3-1' | '3-2' | '3-3';
   lessonName_ar: string;
   lessonName_en: string;
   category_ar: string;
