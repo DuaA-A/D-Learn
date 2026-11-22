@@ -518,15 +518,6 @@ export default function Chapter3RealQuiz() {
                   {t('Practice Questions Bank', 'بنك أسئلة وتدريبات الوزارة', lang)}
                 </button>
               </div>
-                  {t('Open Lesson Notes', 'فتح ملزمة النوتات للدرس', lang)}
-                </button>
-                <button
-                  onClick={() => navigate('/chapter3-practice')}
-                  className="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border border-slate-300 cursor-pointer"
-                >
-                  {t('Practice More Questions', 'بنك أسئلة الوزارة الكامل', lang)}
-                </button>
-              </div>
             </div>
 
             {/* Detailed Questions Review */}
