@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440">
+  <rect width="900" height="440" rx="20" fill="#0f172a"/>
+  <text x="450" y="42" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800">User-Centered Design Workflow (مسار التصميم المتمحور حول المستخدم)</text>
+  <text x="450" y="68" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">Persona (Who?) → Wireframe (Where? No Colors!) → Final UI (Clear &amp; Accessible)</text>
+
+  <!-- Step 1: Persona -->
+  <rect x="36" y="100" width="250" height="250" rx="16" fill="#172554" stroke="#60a5fa" stroke-width="2"/>
+  <rect x="54" y="118" width="214" height="34" rx="8" fill="#2563eb"/>
+  <text x="161" y="140" text-anchor="middle" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">1. Persona · شخصية المستخدم</text>
+  <circle cx="161" cy="186" r="22" fill="#3b82f6"/>
+  <text x="161" y="192" text-anchor="middle" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">U</text>
+  <text x="161" y="228" text-anchor="middle" fill="#bfdbfe" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Concrete Target User</text>
+  <text x="161" y="250" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Age &amp; Occupation (العمر والمهنة)</text>
+  <text x="161" y="270" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Goal &amp; Context (الغرض والسياق)</text>
+  <text x="161" y="290" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Challenges (التحديات والصعوبات)</text>
+  <text x="161" y="324" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">✗ NOT server speed!</text>
+
+  <path d="M 294 225 L 318 225" stroke="#94a3b8" stroke-width="3"/>
+  <polygon points="318,218 332,225 318,232" fill="#94a3b8"/>
+
+  <!-- Step 2: Wireframe -->
+  <rect x="336" y="100" width="240" height="250" rx="16" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="354" y="118" width="204" height="34" rx="8" fill="#475569"/>
+  <text x="456" y="140" text-anchor="middle" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">2. Wireframe · المخطط الهيكلي</text>
+  <!-- Mini wireframe boxes -->
+  <rect x="366" y="168" width="180" height="22" rx="4" fill="#64748b"/>
+  <text x="456" y="183" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700">Header (Logo / Site Name)</text>
+  <rect x="366" y="196" width="180" height="16" rx="4" fill="#94a3b8"/>
+  <text x="456" y="208" text-anchor="middle" fill="#0f172a" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700">Navigation Menu</text>
+  <rect x="366" y="218" width="116" height="58" rx="4" fill="#475569" stroke="#cbd5e1"/>
+  <text x="424" y="251" text-anchor="middle" fill="#f1f5f9" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700">Main Content</text>
+  <rect x="488" y="218" width="58" height="58" rx="4" fill="#334155" stroke="#94a3b8"/>
+  <text x="517" y="251" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">Sidebar</text>
+  <rect x="366" y="282" width="180" height="18" rx="4" fill="#64748b"/>
+  <text x="456" y="295" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">Footer</text>
+  <text x="456" y="326" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">No colors yet → Team agrees first!</text>
+
+  <path d="M 584 225 L 608 225" stroke="#10b981" stroke-width="3"/>
+  <polygon points="608,218 622,225 608,232" fill="#10b981"/>
+
+  <!-- Step 3: CRAP & UCD -->
+  <rect x="626" y="100" width="238" height="250" rx="16" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+  <rect x="644" y="118" width="202" height="34" rx="8" fill="#059669"/>
+  <text x="745" y="140" text-anchor="middle" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">3. CRAP + UCD · التصميم</text>
+  <text x="745" y="182" text-anchor="middle" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="800">Apply Visual Clarity:</text>
+  <text x="745" y="210" text-anchor="middle" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="12">C — Contrast (التباين)</text>
+  <text x="745" y="234" text-anchor="middle" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="12">R — Repetition (التكرار)</text>
+  <text x="745" y="258" text-anchor="middle" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="12">A — Alignment (المحاذاة)</text>
+  <text x="745" y="282" text-anchor="middle" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="12">P — Proximity (التقارب)</text>
+  <rect x="646" y="304" width="198" height="32" rx="8" fill="#022c22"/>
+  <text x="745" y="324" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Usability + Accessibility</text>
+
+  <!-- Bottom note -->
+  <rect x="36" y="368" width="828" height="48" rx="12" fill="#1e293b" stroke="#3b82f6"/>
+  <text x="450" y="397" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Why Wireframe before colors? To prevent debates drifting to personal taste &amp; align stakeholders on layout.</text>
+</svg>

@@ -1,0 +1,565 @@
+// ============================================================
+// Chapter 4 · Lesson 4 — Visual Review Notes, Analogies & Exam Capsules
+// الدرس 4-4: عملية التحسين التكراري للمواقع الإلكترونية
+// Sources: Ministry Textbook EN pp. 95–101 & Ministry Assessments AR pp. 81–86
+// ============================================================
+
+import type { Ch4ReviewFlashcard } from './ch4_review_types';
+
+export const CHAPTER4_L4_REVIEW_FLASHCARDS: Ch4ReviewFlashcard[] = [
+  {
+    id: 'c4-l4-fc-01',
+    cardNumber: 1,
+    lesson: '4-4',
+    lessonName_ar: 'الدرس 4-4: عملية التحسين التكراري للمواقع',
+    lessonName_en: 'Lesson 4-4: Iterative Improvement Process for Websites',
+    category_ar: 'مفهوم جوهري',
+    category_en: 'Core Mindset',
+    title_ar: 'لماذا تحسين الموقع عملية متكررة وليس مهمة تُنجز مرة واحدة؟',
+    title_en: 'Why Website Improvement Is Continuous, Never "Finished Once"',
+    summary_ar:
+      'النسخة الأولى من أي موقع هي مجرد «أفضل تخمين»؛ ولا يكتشف الفريق ما ينجح فعلاً وما يحتاج لتحسين إلا بعد استخدام الناس الحقيقيين للموقع ومراقبة بياناتهم وملاحظاتهم.',
+    summary_en:
+      'A website is never truly finished. Version 1 is only a best guess—teams learn what actually works only after real users interact with it, driving small, repeated improvements.',
+    blocks: [
+      {
+        tag_ar: 'النسخة الأولى ليست مثالية',
+        tag_en: 'V1 Is a Guess',
+        title_ar: '1. التعلم من النتائج الحقيقية',
+        title_en: '1. Learn From Real Data',
+        text_ar:
+          'بدلاً من انتظار إطلاق مثالي من المرة الأولى، تساعد ملاحظات المستخدمين وبيانات الاستخدام على معرفة ما ينجح وما يحتاج تعديلاً.',
+        text_en:
+          'Rather than waiting for one perfect launch, user feedback and usage data reveal what works and what needs fixing.',
+        colorVariant: 'blue',
+      },
+      {
+        tag_ar: 'التحسين المستمر',
+        tag_en: 'Continuous Improvement',
+        title_ar: '2. التدرّج عبر دورات متكررة',
+        title_en: '2. Getting Better Bit by Bit',
+        text_ar:
+          'التحسن قليلاً في كل مرة عبر دورات متكررة من التقييم والتحسين أكثر فاعلية من تغيير كل شيء دفعة واحدة بلا قياس.',
+        text_en:
+          'Gradually improving a little at a time through repeated evaluate-and-improve loops beats one-off massive redesigns.',
+        colorVariant: 'emerald',
+      },
+    ],
+    analogy_ar:
+      'بناء موقع مثل تدريب فريق أو تربية نبات: لا تزرع البذرة وتنتهي في يوم واحد، بل تراقب النمو وتروي وتعدّل كل أسبوع حتى يقوى.',
+    analogy_en:
+      'Building a website is like training for a sport: you don’t practice once and finish—you measure, adjust, and improve bit by bit every cycle.',
+    memoryHook_ar: 'التحسين التكراري = خطوات صغيرة متكررة + بيانات حقيقية (لا نسخة أولى نهائية!).',
+    memoryHook_en: 'Iterative Improvement = Small repeated loops + Real data (V1 is never final!).',
+    ifAsked_ar: 'إذا سألك: لماذا يُعد تحسين الموقع عملية متكررة؟ ← لأن النسخة الأولى مجرد تخمين مبدئي، ولا يُعرف ما ينجح فعلاً إلا بعد تجربة المستخدمين وجمع البيانات وتكرار التحسين.',
+    ifAsked_en: 'If asked: Why is website improvement iterative? → Because V1 is only a best guess; real usage data and feedback guide gradual repeated improvements.',
+    goldenRule_ar: 'القاعدة الذهبية: التحسين المستمر يعني التحسن قليلاً في كل مرة عبر دورات متكررة بدلاً من افتراض مثالية النسخة الأولى.',
+    goldenRule_en: 'Golden Rule: Continuous improvement means getting better a little at a time through repeated cycles.',
+    checkQuestion_ar: 'سؤال سريع: هل ينتهي عمل المصمم فور إطلاق النسخة الأولى من الموقع؟ ولماذا؟',
+    checkQuestion_en: 'Quick Check: Is a web team’s job finished once Version 1 launches? Why?',
+    checkAnswer_ar: 'لا؛ لأن النسخة الأولى مجرد تخمين مبدئي، ويجب تكرار التقييم والتحسين بناءً على سلوك المستخدمين الفعلي.',
+    checkAnswer_en: 'No; V1 is only a best guess—teams must continuously evaluate and improve based on real user behavior.',
+  },
+  {
+    id: 'c4-l4-fc-02',
+    cardNumber: 2,
+    lesson: '4-4',
+    lessonName_ar: 'الدرس 4-4: عملية التحسين التكراري للمواقع',
+    lessonName_en: 'Lesson 4-4: Iterative Improvement Process for Websites',
+    category_ar: 'دورة PDCA',
+    category_en: 'PDCA Cycle',
+    title_ar: 'دورة التحسين المستمر (PDCA Cycle): خطط ← نفذ ← تحقق ← تصرف',
+    title_en: 'The PDCA Cycle: Plan → Do → Check → Act',
+    summary_ar:
+      'دورة PDCA هي أسلوب يدفع التحسين قُدماً باستمرار عبر تكرار أربع خطوات متسلسلة: Plan (خطط)، Do (نفذ)، Check (تحقق)، Act (تصرف).',
+    summary_en:
+      'The PDCA cycle continuously advances improvement by repeating four steps: Plan (set goals & plan), Do (execute), Check (measure vs goal), Act (adopt or plan next fix).',
+    blocks: [
+      {
+        tag_ar: 'P · خطط',
+        tag_en: 'P · Plan',
+        title_ar: '1. Plan (التخطيط)',
+        title_en: '1. Plan',
+        text_ar: 'تحديد هدف رقمي واضح ووضع خطة لتغيير مناسب (مثل: خفض معدل الارتداد بنسبة 10%).',
+        text_en: 'Set a clear goal and create an improvement plan (e.g., reduce bounce rate by 10%).',
+        colorVariant: 'blue',
+      },
+      {
+        tag_ar: 'D · نفذ',
+        tag_en: 'D · Do',
+        title_ar: '2. Do (التنفيذ)',
+        title_en: '2. Do',
+        text_ar: 'تنفيذ التغييرات على الموقع وفقاً للخطة الموضوعة (مثل: إعادة تصميم الصفحة الرئيسية).',
+        text_en: 'Execute the planned changes on the site (e.g., redesign the homepage).',
+        colorVariant: 'emerald',
+      },
+      {
+        tag_ar: 'C · تحقق',
+        tag_en: 'C · Check',
+        title_ar: '3. Check (التحقق)',
+        title_en: '3. Check',
+        text_ar: 'قياس النتائج ومقارنتها بخط الأساس لتقييم مدى تحقق الهدف المطلوب.',
+        text_en: 'Measure results after the change and compare against the baseline goal.',
+        colorVariant: 'violet',
+      },
+      {
+        tag_ar: 'A · تصرف',
+        tag_en: 'A · Act',
+        title_ar: '4. Act (التصرف)',
+        title_en: '4. Act',
+        text_ar: 'إذا نجح التغيير نعتمد ونوسّع؛ وإذا لم يكفِ نحدد خطوة التحسين التالية للدورة الجديدة.',
+        text_en: 'If effective, adopt/continue; if not, decide the next improvement steps for the next cycle.',
+        colorVariant: 'amber',
+      },
+    ],
+    visualImage: {
+      src: '/images/ch4/ch4_l4_pdca_cycle.svg',
+      caption_ar: 'دورة التحسين المستمر PDCA: خطط ← نفذ ← تحقق ← تصرف',
+      caption_en: 'The PDCA Continuous Improvement Loop: Plan → Do → Check → Act',
+    },
+    analogy_ar:
+      'PDCA مثل مذاكرتك للامتحان: خطط (أريد رفع درجتي من 70% إلى 90%) ← نفذ (حل امتحانات سابقة) ← تحقق (صحح لنفسك وقس الدرجة) ← تصرف (ثبّت ما نجح وراجع ما أخطأت فيه في الدورة التالية!).',
+    analogy_en:
+      'PDCA is like studying for an exam: Plan (aim for 90%) → Do (solve practice tests) → Check (grade your score) → Act (keep what worked & fix weak topics in the next loop).',
+    memoryHook_ar: 'PDCA = خَـ - نَـ - تَـ - تَـ (خطط ← نفذ ← تحقق ← تصرف).',
+    memoryHook_en: 'PDCA = Plan → Do → Check → Act (never stops after 1 round!).',
+    ifAsked_ar: 'إذا سألك: أي خطوة في PDCA تخبرك هل نجح التغيير أم لا؟ ← خطوة التحقق (Check) لأنها تقيس النتائج وتقارنها بالهدف.',
+    ifAsked_en: 'If asked: Which PDCA step tells you whether the change worked? → Check (measuring results against the goal).',
+    goldenRule_ar: 'القاعدة الذهبية: الهدف من PDCA ليس الكمال في دورة واحدة، بل التحسن التدريجي بتكرار الدورة.',
+    goldenRule_en: 'Golden Rule: The point of PDCA is not perfection in one round, but gradual improvement through repetition.',
+    checkQuestion_ar: 'سؤال سريع: إذا حقق التغيير الهدف المطلوب في خطوة Check، فماذا نفعل في خطوة Act؟',
+    checkQuestion_en: 'Quick Check: If the Check step shows the goal was achieved, what happens in the Act step?',
+    checkAnswer_ar: 'اعتماد التغيير أو توسيعه (والاستمرار في دورات تحسين جديدة لاحقاً).',
+    checkAnswer_en: 'Adopt or expand the change (and continue into future improvement cycles).',
+  },
+  {
+    id: 'c4-l4-fc-03',
+    cardNumber: 3,
+    lesson: '4-4',
+    lessonName_ar: 'الدرس 4-4: عملية التحسين التكراري للمواقع',
+    lessonName_en: 'Lesson 4-4: Iterative Improvement Process for Websites',
+    category_ar: 'تطبيق PDCA عملياً',
+    category_en: 'PDCA Case Study',
+    title_ar: 'تطبيق PDCA عملياً: رفع إكمال نموذج التسجيل من 40% إلى 50%',
+    title_en: 'PDCA Applied: Raising Form Completion from 40% to 50%',
+    summary_ar:
+      'يأتي في أسئلة التقييمات تطبيق دورة PDCA على حالات واقعية مثل خفض معدل الارتداد 10% أو رفع نسبة إكمال نموذج التسجيل من 40% إلى 50%.',
+    summary_en:
+      'Assessments frequently ask you to apply Plan, Do, Check, Act to real targets like cutting bounce rate by 10% or lifting form completion from 40% to 50%.',
+    blocks: [
+      {
+        tag_ar: '1. Plan (خطط)',
+        tag_en: '1. Plan',
+        title_ar: 'الهدف + الخطة',
+        title_en: 'Target + Plan',
+        text_ar: 'تحديد الهدف: رفع إكمال التسجيل من 40% إلى 50% عبر تقليل الحقول غير الضرورية وتوضيح التسميات.',
+        text_en: 'Goal: raise registration completion from 40% to 50% by simplifying fields and labels.',
+        colorVariant: 'blue',
+      },
+      {
+        tag_ar: '2. Do (نفذ)',
+        tag_en: '2. Do',
+        title_ar: 'تطبيق التعديل',
+        title_en: 'Apply Change',
+        text_ar: 'تعديل نموذج التسجيل على الموقع وفق الخطة الموضوعة.',
+        text_en: 'Update the live registration form according to the plan.',
+        colorVariant: 'emerald',
+      },
+      {
+        tag_ar: '3. Check (تحقق)',
+        tag_en: '3. Check',
+        title_ar: 'قياس المقارنة',
+        title_en: 'Measure vs Baseline',
+        text_ar: 'قياس نسبة الإكمال الجديدة بعد التعديل ومقارنتها بخط الأساس (40%) والهدف (50%).',
+        text_en: 'Measure the new completion rate and compare against 40% baseline and 50% target.',
+        colorVariant: 'violet',
+      },
+      {
+        tag_ar: '4. Act (تصرف)',
+        tag_en: '4. Act',
+        title_ar: 'اعتماد أو تعديل',
+        title_en: 'Adopt or Iterate',
+        text_ar: 'إذا وصلنا 50%+ نعتمد التصميم الجديد؛ وإن بقيت أقل نخطط لتعديل آخر (مثل رسائل الخطأ الفورية).',
+        text_en: 'If 50%+ is reached, adopt it; otherwise plan the next improvement (e.g., inline error hints).',
+        colorVariant: 'amber',
+      },
+    ],
+    analogy_ar:
+      'أهم نقطة في الامتحان المقالي: اذكر الرقم في Plan، والتنفيذ في Do، والقياس والمقارنة في Check، والقرار في Act!',
+    analogy_en:
+      'Exam writing formula: State the target number in Plan, the edit in Do, the measurement in Check, and the decision in Act!',
+    memoryHook_ar: 'خطط (رقم+خطة) ← نفذ (عدّل) ← تحقق (قِس وقارن) ← تصرف (اعتمد أو حسّن).',
+    memoryHook_en: 'Plan (Number+Fix) → Do (Edit) → Check (Measure+Compare) → Act (Adopt/Revise).',
+    ifAsked_ar: 'إذا سألك: قِس معدل الارتداد بعد التغيير وقارنه بخط الأساس — أي خطوة هذه؟ ← خطوة التحقق (Check).',
+    ifAsked_en: 'If asked: "Measure bounce rate after change and compare to baseline" is which PDCA step? → Check.',
+    goldenRule_ar: 'القاعدة الذهبية: في كل إجابة تطبيقية عن PDCA، اربط الخطوة بالأرقام والقياس في Check.',
+    goldenRule_en: 'Golden Rule: In applied PDCA answers, tie Plan to a numeric goal and Check to measuring against baseline.',
+    checkQuestion_ar: 'سؤال سريع: في مثال خفض معدل الارتداد 10%، ما الخطوة التي تمثل "تغيير تصميم الصفحة الرئيسية وفق الخطة"؟',
+    checkQuestion_en: 'Quick Check: In the 10% bounce rate reduction example, which PDCA step is "Change the homepage design"?',
+    checkAnswer_ar: 'خطوة التنفيذ (Do).',
+    checkAnswer_en: 'Do.',
+  },
+  {
+    id: 'c4-l4-fc-04',
+    cardNumber: 4,
+    lesson: '4-4',
+    lessonName_ar: 'الدرس 4-4: عملية التحسين التكراري للمواقع',
+    lessonName_en: 'Lesson 4-4: Iterative Improvement Process for Websites',
+    category_ar: 'التفكير التصميمي',
+    category_en: 'Design Thinking',
+    title_ar: 'التفكير التصميمي (Design Thinking): المراحل الخمس ومرونتها غير الخطية',
+    title_en: 'Design Thinking: The 5 Modes & Non-Linear Back-and-Forth Flow',
+    summary_ar:
+      'التفكير التصميمي هو أسلوب تفكير يقود لاكتشاف المشكلات وتوليد الحلول من منظور المستخدم عبر 5 مراحل مرنة يمكن الرجوع بينها ذهاباً وإياباً.',
+    summary_en:
+      'Design thinking discovers problems and generates solutions from the user’s perspective across 5 flexible modes—moving back and forth rather than one strict straight line.',
+    blocks: [
+      {
+        tag_ar: '1. التعاطف',
+        tag_en: '1. Empathize',
+        title_ar: 'Empathize',
+        title_en: 'Empathize',
+        text_ar: 'وضع نفسك مكان المستخدم وفهم تحدياته واحتياجاته عبر الملاحظة والأسئلة.',
+        text_en: 'Put yourself in the user’s shoes to understand their needs and challenges.',
+        colorVariant: 'blue',
+      },
+      {
+        tag_ar: '2. التعريف',
+        tag_en: '2. Define',
+        title_ar: 'Define',
+        title_en: 'Define',
+        text_ar: 'توضيح المشكلة المراد حلها بدقة بناءً على ما جمعته في التعاطف.',
+        text_en: 'Clarify the exact problem to solve based on empathy findings.',
+        colorVariant: 'cyan',
+      },
+      {
+        tag_ar: '3. توليد الأفكار',
+        tag_en: '3. Ideate',
+        title_ar: 'Ideate',
+        title_en: 'Ideate',
+        text_ar: 'توليد أفكار كثيرة ومتنوعة لحل المشكلة.',
+        text_en: 'Generate many creative ideas to solve the defined problem.',
+        colorVariant: 'emerald',
+      },
+      {
+        tag_ar: '4. النموذج الأولي',
+        tag_en: '4. Prototype',
+        title_ar: 'Prototype',
+        title_en: 'Prototype',
+        text_ar: 'إنشاء مسودة سريعة قابلة للاختبار بناءً على الأفكار المولدة.',
+        text_en: 'Quickly build a testable draft/prototype based on your ideas.',
+        colorVariant: 'violet',
+      },
+      {
+        tag_ar: '5. الاختبار',
+        tag_en: '5. Test',
+        title_ar: 'Test',
+        title_en: 'Test',
+        text_ar: 'جعل المستخدمين يجربون النموذج الأولي وجمع ملاحظاتهم (وقد تعيدنا للتعاطف أو التعريف!).',
+        text_en: 'Have users try the prototype and collect feedback (may loop back to Empathize/Define!).',
+        colorVariant: 'amber',
+      },
+    ],
+    analogy_ar:
+      'التفكير التصميمي مثل طبخ وصفة جديدة لصديق: تسأله ماذا يحب (تعاطف) ← تحدد الطبق (تعريف) ← تقترح إضافات (توليد أفكار) ← تطهو عينة صغيرة سريعة (نموذج أولي) ← يتذوقها ويقول «ملحها قليل» فتعود وتعدل الوصفة (اختبار + رجوع للخلف)!',
+    analogy_en:
+      'Design thinking is like cooking a new dish: ask what they like (Empathize) → pick the dish (Define) → brainstorm twists (Ideate) → cook a quick sample (Prototype) → taste test & loop back to tweak!',
+    memoryHook_ar: 'E-D-I-P-T: تعاطف ← تعريف ← أفكار ← نموذج أولي ← اختبار (مع سهم رجوع!).',
+    memoryHook_en: 'E-D-I-P-T: Empathize → Define → Ideate → Prototype → Test (with backward loops!).',
+    ifAsked_ar: 'إذا سألك: هل يسير التفكير التصميمي في مسار خطي صارم من خطوة 1 إلى 5 فقط؟ ← لا؛ هو طريقة مرنة يمكن الرجوع فيها ذهاباً وإياباً (مثل العودة من الاختبار إلى التعاطف أو التعريف).',
+    ifAsked_en: 'If asked: Is Design Thinking a strict one-way line? → No! Based on Test results, you can loop back to Empathize or Define.',
+    examTraps_ar: [
+      'فخ امتحاني: "النموذج الأولي (Prototype) هو النسخة النهائية المكتملة للموقع" ← خطأ! هو مسودة سريعة قابلة للاختبار.',
+    ],
+    examTraps_en: [
+      'Trap: A Prototype is NOT the final finished product—it is a quick, testable draft.',
+    ],
+    goldenRule_ar: 'القاعدة الذهبية: التفكير التصميمي يبدأ من المستخدم (Empathize) ويتحرك ذهاباً وإياباً بين 5 أنماط مرنة.',
+    goldenRule_en: 'Golden Rule: Design thinking starts with the user (Empathize) and moves back and forth across 5 flexible modes.',
+    checkQuestion_ar: 'سؤال سريع: ما المرحلة التي ننشئ فيها مسودة سريعة قابلة للاختبار بناءً على الأفكار المولدة؟',
+    checkQuestion_en: 'Quick Check: In which mode do we quickly create a testable draft from generated ideas?',
+    checkAnswer_ar: 'مرحلة النموذج الأولي (Prototype).',
+    checkAnswer_en: 'Prototype.',
+  },
+  {
+    id: 'c4-l4-fc-05',
+    cardNumber: 5,
+    lesson: '4-4',
+    lessonName_ar: 'الدرس 4-4: عملية التحسين التكراري للمواقع',
+    lessonName_en: 'Lesson 4-4: Iterative Improvement Process for Websites',
+    category_ar: 'اختبار A/B',
+    category_en: 'A/B Testing',
+    title_ar: 'اختبار A/B وقواعده الذهبية (عنصر واحد فقط + بيانات كافية)',
+    title_en: 'A/B Testing & Its Two Strict Rules',
+    summary_ar:
+      'اختبار A/B هو تجربة تقارن نسختين (النمط A والنمط B) بعرضهما عشوائياً على مستخدمين فعليين وقياس أيهما يحقق نتائج أفضل وفق مقياس محدد مسبقاً.',
+    summary_en:
+      'A/B testing prepares two patterns (Option A and Option B), splits real user traffic between them, and checks data against a preset metric to find which works better.',
+    blocks: [
+      {
+        tag_ar: 'القاعدة 1 (الأهم)',
+        tag_en: 'Rule 1 (Critical)',
+        title_ar: 'غيّر عنصراً واحداً فقط في المرة!',
+        title_en: 'Change Only ONE Element',
+        text_ar:
+          'مثل: زر شراء أحمر (A) مقابل زر شراء أزرق (B). إذا غيّرت عدة عناصر معاً (لون + عنوان + صورة)، لن تعرف أي عنصر سبب النتيجة (تقيس أثر الحزمة فقط)!',
+        text_en:
+          'e.g., Red Buy button (A) vs. Blue Buy button (B). Changing multiple elements at once hides which element caused the effect.',
+        colorVariant: 'rose',
+      },
+      {
+        tag_ar: 'القاعدة 2',
+        tag_en: 'Rule 2',
+        title_ar: 'اتخذ القرار بعد بيانات كافية فقط',
+        title_en: 'Collect Sufficient Data',
+        text_ar:
+          'لا تحكم بعد 3 أو 5 زيارات! اجمع عينة كافية من المستخدمين الفعليين ثم قس المقياس المحدد مسبقاً (مثل نسبة النقر أو التحويل).',
+        text_en:
+          'Never decide from a tiny sample—collect enough real-user data before declaring a winner.',
+        colorVariant: 'emerald',
+      },
+    ],
+    visualImage: {
+      src: '/images/ch4/ch4_l4_design_thinking_ab.svg',
+      caption_ar: 'التفكير التصميمي غير الخطي (5 مراحل) + قواعد اختبار A/B',
+      caption_en: '5-Mode Design Thinking Loop & Single-Variable A/B Testing',
+    },
+    analogy_ar:
+      'إذا أردت معرفة هل السكر أم الفانيليا حسّن طعم الكيكة، لا تغيّر الاثنين معاً! اصنع كيكتين متطابقتين تماماً واختلف في مكون واحد فقط، واجعل عدداً كافياً من أصدقائك يتذوقونها.',
+    analogy_en:
+      'To learn if sugar or vanilla improved a cake, don’t change both at once! Keep everything identical except ONE ingredient, and let enough people taste-test.',
+    memoryHook_ar: 'اختبار A/B = عنصر واحد فقط (عزل الأثر) + عينة بيانات كافية.',
+    memoryHook_en: 'A/B Testing = 1 Element Only (isolate effect) + Sufficient Sample Size.',
+    ifAsked_ar: 'إذا سألك: لماذا يجب تغيير عنصر واحد فقط في اختبار A/B؟ ← لعزل أثر هذا العنصر تحديداً؛ لأن تغيير عدة عناصر معاً يجعل من المستحيل معرفة أي تغيير سبب النتيجة (يقيس أثر الحزمة لا العنصر المنفرد).',
+    ifAsked_en: 'If asked: Why change only one element in A/B testing? → Because changing multiple elements makes it unclear which change produced the effect.',
+    goldenRule_ar: 'القاعدة الذهبية: لنجاح اختبار A/B: (1) اجعل الفرق محصوراً في عنصر واحد واضح، (2) اجمع بيانات كافية قبل القرار، (3) حدد المقياس مسبقاً.',
+    goldenRule_en: 'Golden Rule: Valid A/B testing requires: (1) one changed element, (2) sufficient sample data, (3) a pre-defined metric.',
+    checkQuestion_ar: 'سؤال سريع: قام مصمم بتغيير لون زر الشراء وحجم الخط وصورة المنتج في النسخة B معاً؛ ما المشكلة في هذا الاختبار؟',
+    checkQuestion_en: 'Quick Check: A designer changes button color, font size, AND product photo in Version B at once. What is wrong?',
+    checkAnswer_ar: 'لن يتمكن من معرفة أي عنصر من العناصر الثلاثة هو الذي سبب الفرق في النتائج (قاس أثر الحزمة لا العنصر المنفرد).',
+    checkAnswer_en: 'They cannot tell which of the three changes caused the result—only one element should change at a time.',
+  },
+  {
+    id: 'c4-l4-fc-06',
+    cardNumber: 6,
+    lesson: '4-4',
+    lessonName_ar: 'الدرس 4-4: عملية التحسين التكراري للمواقع',
+    lessonName_en: 'Lesson 4-4: Iterative Improvement Process for Websites',
+    category_ar: 'مقارنة المنهجيات الثلاث',
+    category_en: 'Comparing Methods',
+    title_ar: 'مقارنة: دورة PDCA vs التفكير التصميمي vs اختبار A/B',
+    title_en: 'Comparing PDCA Cycle, Design Thinking, and A/B Testing',
+    summary_ar:
+      'تتكامل الأدوات الثلاث معاً في عملية التحسين التكراري: PDCA تنظم الحلقة المستمرة، التفكير التصميمي يكتشف المشكلة من منظور المستخدم، واختبار A/B يحسم الاختيار بالبيانات.',
+    summary_en:
+      'All three work together: PDCA structures continuous improvement loops, Design Thinking finds user-centered solutions, and A/B testing settles specific design choices with data.',
+    blocks: [
+      {
+        tag_ar: 'دورة PDCA',
+        tag_en: 'PDCA',
+        title_ar: 'إطار التحسين المستمر',
+        title_en: 'Continuous Loop Framework',
+        text_ar: 'تكرر 4 خطوات (خطط، نفذ، تحقق، تصرف) لإدارة الجودة والتحسين التدريجي.',
+        text_en: 'Repeats Plan→Do→Check→Act to manage ongoing quality & improvement.',
+        colorVariant: 'blue',
+      },
+      {
+        tag_ar: 'التفكير التصميمي',
+        tag_en: 'Design Thinking',
+        title_ar: 'اكتشاف الحلول من منظور المستخدم',
+        title_en: 'User-First Problem Solving',
+        text_ar: '5 مراحل مرنة (تعاطف، تعريف، أفكار، نموذج أولي، اختبار) لفهم ما يحتاجه المستخدم.',
+        text_en: '5 flexible modes (Empathize, Define, Ideate, Prototype, Test) from user’s view.',
+        colorVariant: 'violet',
+      },
+      {
+        tag_ar: 'اختبار A/B',
+        tag_en: 'A/B Testing',
+        title_ar: 'حسم الخيارات بالبيانات',
+        title_en: 'Data-Driven Comparison',
+        text_ar: 'مقارنة نسختين (A و B) بعنصر واحد مختلف لمعرفة أيهما أكثر فاعلية.',
+        text_en: 'Compares Option A vs B (one element changed) with real user traffic.',
+        colorVariant: 'emerald',
+      },
+    ],
+    multiComparison: {
+      title_ar: 'جدول المقارنة بين أدوات التحسين التكراري الثلاث',
+      title_en: 'Comparison of the 3 Iterative Improvement Methods',
+      headers_ar: ['الطريقة', 'الغرض الأساسي', 'الخطوات / آلية التنفيذ'],
+      headers_en: ['Method', 'Primary Purpose', 'Steps / Execution'],
+      rows: [
+        {
+          cells_ar: ['دورة PDCA', 'تحسين مستمر ومنظم لإدارة الجودة والموقع', '4 خطوات متكررة: خطط ← نفذ ← تحقق ← تصرف'],
+          cells_en: ['PDCA Cycle', 'Continuous structured quality improvement', '4 repeated steps: Plan → Do → Check → Act'],
+        },
+        {
+          cells_ar: ['التفكير التصميمي', 'اكتشاف المشكلات وتوليد حلول من منظور المستخدم', '5 مراحل مرنة (غير خطية): تعاطف، تعريف، أفكار، نموذج أولي، اختبار'],
+          cells_en: ['Design Thinking', 'Discover problems & ideate from user’s view', '5 flexible modes (non-linear): Empathize, Define, Ideate, Prototype, Test'],
+        },
+        {
+          cells_ar: ['اختبار A/B', 'مقارنة خيارين ببيانات حقيقية لمعرفة الأفضل', 'عرض A و B عشوائياً بعنصر واحد مختلف + عينة كافية'],
+          cells_en: ['A/B Testing', 'Compare two options with real data', 'Split traffic to A & B (1 changed element + sufficient sample)'],
+        },
+      ],
+    },
+    analogy_ar:
+      'PDCA هو جدول التمرين الأسبوعي، التفكير التصميمي هو فهمك لاحتياج جسمك، واختبار A/B هو تجربة حذاءين للجري وقياس أيهما أسرع!',
+    analogy_en:
+      'PDCA is your weekly training schedule, Design Thinking is understanding your body’s needs, and A/B testing is timing two pairs of running shoes to see which is faster!',
+    memoryHook_ar: 'PDCA = حلقة من 4 | التفكير التصميمي = 5 مراحل للمستخدم | A/B = مقارنة 2 بعنصر 1.',
+    memoryHook_en: 'PDCA = 4-step loop | Design Thinking = 5 user modes | A/B = 2 options, 1 change.',
+    ifAsked_ar: 'إذا سألك: فرّق بين PDCA والتفكير التصميمي واختبار A/B ← PDCA حلقة إدارة تحسين من 4 خطوات، التفكير التصميمي 5 مراحل مرنة من منظور المستخدم، واختبار A/B تجربة مقارنة نسختين بالبيانات.',
+    ifAsked_en: 'If asked: Distinguish PDCA, Design Thinking, and A/B Testing → PDCA = 4-step improvement loop; Design Thinking = 5 flexible user-centered modes; A/B = data experiment comparing two versions.',
+    goldenRule_ar: 'القاعدة الذهبية: معاً تجعل هذه الطرق الثلاث التحسين صغيراً ومقاساً وقابلاً للتكرار.',
+    goldenRule_en: 'Golden Rule: Together, PDCA, Design Thinking, and A/B testing make improvement small, measured, and repeatable.',
+    checkQuestion_ar: 'سؤال سريع: أي طريقة نستخدمها عندما نريد حسم الاختيار بين زر شراء أحمر وزر شراء أزرق بناءً على بيانات نقر حقيقية؟',
+    checkQuestion_en: 'Quick Check: Which method settles whether a red or blue Buy button performs better using real click data?',
+    checkAnswer_ar: 'اختبار A/B (A/B Testing).',
+    checkAnswer_en: 'A/B Testing.',
+  },
+  {
+    id: 'c4-l4-fc-07',
+    cardNumber: 7,
+    lesson: '4-4',
+    lessonName_ar: 'الدرس 4-4: عملية التحسين التكراري للمواقع',
+    lessonName_en: 'Lesson 4-4: Iterative Improvement Process for Websites',
+    category_ar: 'أخطاء شائعة بالامتحان',
+    category_en: 'Exam Traps',
+    title_ar: 'أشهر 4 أخطاء في امتحانات الدرس 4-4 وكيف تتجنبها',
+    title_en: 'Top 4 Exam Traps in Lesson 4-4 (And How to Dodge Them)',
+    summary_ar:
+      'أسئلة التقييمات الأسبوعية والامتحانات تركز على تمييز الترتيب والتعريفات الدقيقة؛ هذه البطاقة تلخص الفخاخ المتكررة.',
+    summary_en:
+      'Weekly assessments test exact definitions and order. Review these four classic traps before any exam.',
+    blocks: [
+      {
+        tag_ar: 'فخ 1 و 2',
+        tag_en: 'Traps 1 & 2',
+        title_ar: 'PDCA ليست مرة واحدة · التفكير التصميمي ليس خطياً',
+        title_en: 'PDCA Repeats · Design Thinking Loops',
+        text_ar:
+          '• خطأ: "PDCA تكتمل بعد تنفيذ واحد" ← الصحيح: معناها في تكرارها.\n• خطأ: "التفكير التصميمي مسار خطي من 1 لـ 5 بلا رجوع" ← الصحيح: يمكن الرجوع من الاختبار للتعاطف أو التعريف.',
+        text_en:
+          '• False: "PDCA finishes after one round" → Its value is repetition.\n• False: "Design thinking is strictly one-way" → You loop back from Test.',
+        colorVariant: 'rose',
+      },
+      {
+        tag_ar: 'فخ 3 و 4',
+        tag_en: 'Traps 3 & 4',
+        title_ar: 'عنصر واحد في A/B · جمع بيانات كافية',
+        title_en: '1 Element in A/B · Enough Sample Data',
+        text_ar:
+          '• خطأ: "نغير عدة عناصر في نفس الوقت بـ A/B" ← الصحيح: عنصر واحد فقط!\n• خطأ: "نحسم النتيجة فوراً من أول بضع زيارات" ← الصحيح: بعد بيانات كافية فقط.',
+        text_en:
+          '• False: "Change multiple elements at once in A/B" → Change only 1.\n• False: "Decide immediately from 5 visits" → Wait for sufficient data.',
+        colorVariant: 'amber',
+      },
+    ],
+    analogy_ar: 'معرفة الفخاخ قبل الامتحان مثل معرفة مواقع المطبات في الطريق قبل القيادة ليلاً!',
+    analogy_en: 'Knowing exam traps ahead of time is like having every speed bump marked on your map.',
+    memoryHook_ar: 'احفظ 4 لا-ات: لا لمرة واحدة (PDCA)، لا لخط واحد (Design Thinking)، لا لـ 2+ تغيير (A/B)، لا لبيانات قليلة.',
+    memoryHook_en: '4 Nevers: Never 1-round PDCA, never 1-way Design Thinking, never multi-change A/B, never tiny sample.',
+    ifAsked_ar: 'إذا سألك في الصح والخطأ: "دورة PDCA تكتمل بعد تنفيذ واحد" ← خطأ (×)! "في اختبار A/B نغير عنصراً واحداً فقط" ← صح (○)!',
+    ifAsked_en: 'True/False quick check: "PDCA completes after 1 round" → False! "Change 1 element in A/B testing" → True!',
+    goldenRule_ar: 'القاعدة الذهبية: كل عمليات التحسين تعتمد على التكرار والقياس بالبيانات وعزل المتغير الواحد.',
+    goldenRule_en: 'Golden Rule: Effective iteration relies on repetition, real data, and isolating one variable.',
+    checkQuestion_ar: 'سؤال سريع: أي من التالي غير مناسب في اختبار A/B: تغيير لون الزر فقط أم تغيير لون الزر وعنوان الصفحة معاً؟',
+    checkQuestion_en: 'Quick Check: Which is inappropriate in A/B testing: changing button color only, or button color + page headline together?',
+    checkAnswer_ar: 'تغيير لون الزر وعنوان الصفحة معاً غير مناسب؛ لأنه يمنع عزل أثر العنصر الواحد.',
+    checkAnswer_en: 'Changing both button color and headline together—it prevents isolating which element caused the effect.',
+  },
+  {
+    id: 'c4-l4-fc-08',
+    cardNumber: 8,
+    lesson: '4-4',
+    lessonName_ar: 'الدرس 4-4: عملية التحسين التكراري للمواقع',
+    lessonName_en: 'Lesson 4-4: Iterative Improvement Process for Websites',
+    category_ar: 'مثال متكامل',
+    category_en: 'Integrated Case',
+    title_ar: 'ربط الدرس 4-3 و 4-4: متجر إلكتروني زر الشراء فيه نادر النقر',
+    title_en: 'Connecting 4-3 & 4-4: Improving a Rarely Clicked "Buy" Button',
+    summary_ar:
+      'في سؤال "In a New Context" بكتاب الوزارة (ص 100): نستخدم التقييم أولاً لمعرفة الأرقام والأسباب، ثم حلقة PDCA + اختبار A/B لتحسين زر الشراء.',
+    summary_en:
+      'In the Textbook "In a New Context" scenario (p. 100): combine a single-element A/B test with a PDCA loop, and verify success using CVR / click rate.',
+    blocks: [
+      {
+        tag_ar: '1. Plan + A/B Setup',
+        tag_en: '1. Plan + A/B Setup',
+        title_ar: 'تحديد المقياس وتصميم A vs B',
+        title_en: 'Pick Metric & Design A vs B',
+        text_ar:
+          'المقياس: نسبة النقر على زر الشراء أو معدل التحويل (CVR). نصمم النسخة A (الزر الحالي) والنسخة B (لون أو نص أوضح للزر فقط — عنصر واحد).',
+        text_en:
+          'Metric: Buy-button click rate / CVR. Keep everything identical except ONE element (e.g., button color in B vs A).',
+        colorVariant: 'blue',
+      },
+      {
+        tag_ar: '2. Do → Check → Act',
+        tag_en: '2. Do → Check → Act',
+        title_ar: 'توزيع عشوائي ← قياس ← اعتماد',
+        title_en: 'Split Traffic → Measure → Act',
+        text_ar:
+          'نوزع الزيارات عشوائياً على A و B (Do) حتى نجمع عينة كافية، نقيس أيهما حقق نقرات وتحويلاً أعلى (Check)، ثم نعتمد الفائز (Act).',
+        text_en:
+          'Randomly split real traffic (Do) until sufficient data is gathered, compare CVR/clicks (Check), and adopt the winner (Act).',
+        colorVariant: 'emerald',
+      },
+    ],
+    analogy_ar:
+      'مثل تغيير لون لافتة المحل فقط مع الإبقاء على نفس الشارع والأسعار، ثم حساب كم زبوناً دخل خلال أسبوعين!',
+    analogy_en:
+      'Like changing ONLY your shop sign color while keeping the same street and prices, then counting customers over two weeks!',
+    memoryHook_ar: 'مقياس زر الشراء = CVR / نسبة النقر | المتغير = عنصر واحد فقط.',
+    memoryHook_en: 'Buy Button Metric = Click rate / CVR | Variable = 1 element only.',
+    ifAsked_ar: 'إذا سألك: كيف تحسّن زر شراء نادر النقر؟ ← حلقة PDCA + اختبار A/B بتغيير عنصر واحد فقط (لون الزر مثلاً) مع توزيع عشوائي وقياس CVR بعد عينة كافية.',
+    ifAsked_en: 'If asked: How to improve a rarely clicked Buy button? → PDCA loop + single-element A/B test measuring CVR after sufficient data.',
+    goldenRule_ar: 'القاعدة الذهبية: المقياس المحدد مسبقاً (مثل CVR) هو الحكم الموضوعي في Check واختبار A/B.',
+    goldenRule_en: 'Golden Rule: A pre-defined metric (like CVR) is the objective judge in Check and A/B testing.',
+    checkQuestion_ar: 'سؤال سريع: أي رقم يثبت نجاح اختبار A/B على زر الشراء؟',
+    checkQuestion_en: 'Quick Check: Which metric proves the Buy-button A/B test worked?',
+    checkAnswer_ar: 'ارتفاع نسبة النقر على زر الشراء ومعدل التحويل (CVR) في النسخة الفائزة بعد جمع بيانات كافية.',
+    checkAnswer_en: 'A higher Buy-button click rate / Conversion Rate (CVR) after collecting sufficient data.',
+  },
+  {
+    id: 'c4-l4-fc-09',
+    cardNumber: 9,
+    lesson: '4-4',
+    lessonName_ar: 'الدرس 4-4: عملية التحسين التكراري للمواقع',
+    lessonName_en: 'Lesson 4-4: Iterative Improvement Process for Websites',
+    category_ar: 'مختبر تفاعلي',
+    category_en: 'Interactive Lab',
+    title_ar: 'مختبر التحسين التكراري (PDCA · التفكير التصميمي · اختبار A/B)',
+    title_en: 'Interactive Lab: PDCA Loop, Design Thinking & A/B Simulator',
+    summary_ar:
+      'تفاعل مع دورة PDCA خطوة بخطوة، وجرّب الرجوع للخلف في التفكير التصميمي، وشاهد ماذا يحدث عند تغيير عنصر واحد مقابل عناصر متعددة في اختبار A/B!',
+    summary_en:
+      'Step through the PDCA loop, trigger a non-linear backward loop in Design Thinking, and run a single-variable vs. multi-variable A/B test!',
+    blocks: [
+      {
+        tag_ar: 'تدريب حي',
+        tag_en: 'Live Simulator',
+        title_ar: 'جرّب الثلاثة في مختبر واحد',
+        title_en: 'Test All 3 Frameworks Live',
+        text_ar:
+          'اضغط على خطوات PDCA، جرّب زر "اكتشاف مشكلة في الاختبار" بالتفكير التصميمي، وقارن اختبار A/B الصحيح بالفخ المتعدد.',
+        text_en:
+          'Click PDCA steps, test the Design Thinking backward loop, and compare valid 1-element A/B testing vs. the multi-element trap.',
+        colorVariant: 'cyan',
+      },
+    ],
+    interactiveLabId: 'pdca-ab-lab',
+    analogy_ar: 'التجربة العملية تثبّت الفهم في ذاكرتك أسرع بعشر مرات من الحفظ الصم!',
+    analogy_en: 'Hands-on simulation locks concepts into exam memory 10x faster than rote reading!',
+    memoryHook_ar: 'PDCA (4) + Design Thinking (5) + A/B (1 عنصر) = إتقان الدرس 4-4.',
+    memoryHook_en: 'PDCA (4) + Design Thinking (5) + A/B (1 change) = Lesson 4-4 mastered.',
+    ifAsked_ar: 'إذا سألك: ما الفرق بين A/B Testing و PDCA؟ ← PDCA إطار عام من 4 خطوات لإدارة التحسين المستمر، بينما A/B أداة تجريبية تقارن نسختين بالبيانات.',
+    ifAsked_en: 'If asked: Difference between A/B Testing & PDCA? → PDCA is a 4-step continuous improvement cycle; A/B is a data experiment comparing two options.',
+    goldenRule_ar: 'القاعدة الذهبية: حسّن في حلقات متكررة، صمم من منظور المستخدم، واختبر متغيراً واحداً في كل مرة.',
+    goldenRule_en: 'Golden Rule: Improve in loops, design from the user’s side, and test one change at a time.',
+    checkQuestion_ar: 'سؤال سريع: رتب خطوات دورة PDCA الأربع بالترتيب الصحيح.',
+    checkQuestion_en: 'Quick Check: List the 4 steps of the PDCA cycle in order.',
+    checkAnswer_ar: '1) خطط (Plan) ← 2) نفذ (Do) ← 3) تحقق (Check) ← 4) تصرف (Act).',
+    checkAnswer_en: '1) Plan → 2) Do → 3) Check → 4) Act.',
+  },
+];

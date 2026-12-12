@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440">
+  <rect width="900" height="440" rx="20" fill="#0f172a"/>
+  <text x="450" y="42" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800">Website Evaluation: Qualitative ("Why") vs Quantitative ("How Much")</text>
+  <text x="450" y="66" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">تقييم المواقع الإلكترونية: التقييم النوعي (الأسباب) + التقييم الكمي (الأرقام)</text>
+
+  <!-- Left: Qualitative -->
+  <rect x="36" y="92" width="402" height="270" rx="16" fill="#3b0764" stroke="#c084fc" stroke-width="2"/>
+  <rect x="56" y="110" width="362" height="38" rx="10" fill="#9333ea"/>
+  <text x="237" y="134" text-anchor="middle" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800">Qualitative Evaluation · التقييم النوعي</text>
+  <text x="237" y="172" text-anchor="middle" fill="#e9d5ff" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Answers: "WHY is it hard to use?"</text>
+  <rect x="56" y="190" width="362" height="44" rx="8" fill="#1e1b4b"/>
+  <text x="72" y="210" fill="#f3e8ff" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">1. Usability Testing (اختبار قابلية الاستخدام)</text>
+  <text x="72" y="226" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">Observe real users performing tasks to spot friction</text>
+  <rect x="56" y="244" width="362" height="44" rx="8" fill="#1e1b4b"/>
+  <text x="72" y="264" fill="#f3e8ff" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">2. Interviews (المقابلات المباشرة)</text>
+  <text x="72" y="280" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">Hear users' voices, needs &amp; dissatisfactions directly</text>
+  <rect x="56" y="298" width="362" height="44" rx="8" fill="#1e1b4b"/>
+  <text x="72" y="318" fill="#f3e8ff" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">3. Heuristic Evaluation (التقييم الإرشادي)</text>
+  <text x="72" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">Experts check UI against practical rules of thumb</text>
+
+  <!-- Right: Quantitative -->
+  <rect x="462" y="92" width="402" height="270" rx="16" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+  <rect x="482" y="110" width="362" height="38" rx="10" fill="#059669"/>
+  <text x="663" y="134" text-anchor="middle" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800">Quantitative Evaluation · التقييم الكمي</text>
+  <text x="663" y="172" text-anchor="middle" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Answers: "HOW MUCH is it used?"</text>
+  <rect x="482" y="190" width="362" height="98" rx="8" fill="#022c22"/>
+  <text x="498" y="210" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">1. Web Analytics (تحليلات الويب)</text>
+  <text x="498" y="232" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• PV (Page Views): Total times a page was viewed</text>
+  <text x="498" y="252" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Bounce Rate: % leaving after viewing 1st page only</text>
+  <text x="498" y="272" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• CVR (Conversion Rate): % achieving target action</text>
+  <rect x="482" y="298" width="362" height="44" rx="8" fill="#022c22"/>
+  <text x="498" y="318" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">2. A/B Testing (اختبار A/B)</text>
+  <text x="498" y="334" fill="#d1fae5" font-family="Segoe UI, Arial, sans-serif" font-size="11">Compare two options with real user data</text>
+
+  <!-- Bottom Combine Bar -->
+  <rect x="36" y="378" width="828" height="42" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="450" y="404" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">Golden Rule: High PV + Low CVR tells you WHERE the problem is; Qualitative tells you WHY!</text>
+</svg>

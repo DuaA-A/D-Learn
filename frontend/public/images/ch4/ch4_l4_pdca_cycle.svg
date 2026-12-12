@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420">
+  <rect width="900" height="420" rx="20" fill="#0f172a"/>
+  <text x="450" y="42" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800">The PDCA Cycle (دورة التحسين المستمر PDCA)</text>
+  <text x="450" y="66" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">Plan → Do → Check → Act (Repeated continuously; never "finished once")</text>
+
+  <!-- Center Badge -->
+  <circle cx="450" cy="235" r="76" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text x="450" y="228" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">Continuous</text>
+  <text x="450" y="248" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">Improvement</text>
+  <text x="450" y="268" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">التحسين المستمر</text>
+
+  <!-- P: Plan (Top Left) -->
+  <rect x="64" y="100" width="290" height="118" rx="14" fill="#172554" stroke="#3b82f6" stroke-width="2"/>
+  <text x="86" y="130" fill="#60a5fa" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="900">P · Plan (خطط)</text>
+  <text x="86" y="156" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">Set clear goal &amp; improvement plan</text>
+  <text x="86" y="178" fill="#93c5fd" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">e.g. Reduce bounce rate by 10%</text>
+  <text x="86" y="196" fill="#93c5fd" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">or lift registration 40% → 50%</text>
+
+  <!-- D: Do (Top Right) -->
+  <rect x="546" y="100" width="290" height="118" rx="14" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
+  <text x="568" y="130" fill="#34d399" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="900">D · Do (نفذ)</text>
+  <text x="568" y="156" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="12">Execute changes according to plan</text>
+  <text x="568" y="178" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">e.g. Redesign the homepage or</text>
+  <text x="568" y="196" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">simplify the sign-up form</text>
+
+  <!-- C: Check (Bottom Right) -->
+  <rect x="546" y="264" width="290" height="118" rx="14" fill="#3b0764" stroke="#a855f7" stroke-width="2"/>
+  <text x="568" y="294" fill="#c084fc" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="900">C · Check (تحقق)</text>
+  <text x="568" y="320" fill="#faf5ff" font-family="Segoe UI, Arial, sans-serif" font-size="12">Measure results vs baseline goal</text>
+  <text x="568" y="342" fill="#e9d5ff" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">e.g. Measure bounce rate after</text>
+  <text x="568" y="360" fill="#e9d5ff" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">change — did it drop 10%?</text>
+
+  <!-- A: Act (Bottom Left) -->
+  <rect x="64" y="264" width="290" height="118" rx="14" fill="#78350f" stroke="#f59e0b" stroke-width="2"/>
+  <text x="86" y="294" fill="#fbbf24" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="900">A · Act (تصرف)</text>
+  <text x="86" y="320" fill="#fef3c7" font-family="Segoe UI, Arial, sans-serif" font-size="12">Adopt if successful; revise if not</text>
+  <text x="86" y="342" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">e.g. Keep what worked or plan</text>
+  <text x="86" y="360" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">next fix (headings/images)</text>
+
+  <!-- Arrows -->
+  <path d="M 362 158 L 532 158" stroke="#38bdf8" stroke-width="3"/>
+  <polygon points="532,151 544,158 532,165" fill="#38bdf8"/>
+  <path d="M 691 224 L 691 250" stroke="#10b981" stroke-width="3"/>
+  <polygon points="684,250 691,262 698,250" fill="#10b981"/>
+  <path d="M 538 323 L 368 323" stroke="#c084fc" stroke-width="3"/>
+  <polygon points="368,316 356,323 368,330" fill="#c084fc"/>
+  <path d="M 209 258 L 209 232" stroke="#f59e0b" stroke-width="3"/>
+  <polygon points="202,232 209,220 216,232" fill="#f59e0b"/>
+</svg>

@@ -36,6 +36,9 @@ import Chapter2ReviewBooklet from './Chapter2ReviewBooklet';
 import Chapter3Practice from './Chapter3Practice';
 import Chapter3RealQuiz from './Chapter3RealQuiz';
 import Chapter3ReviewBooklet from './Chapter3ReviewBooklet';
+import Chapter4Practice from './Chapter4Practice';
+import Chapter4RealQuiz from './Chapter4RealQuiz';
+import Chapter4ReviewBooklet from './Chapter4ReviewBooklet';
 import SprixArrayInteractive from './SprixArrayInteractive';
 import Lesson1BookletPdf from './Lesson1BookletPdf';
 import Lesson2BookletPdf from './Lesson2BookletPdf';
@@ -485,6 +488,7 @@ function StudentDashboard() {
   const chapter1Lessons = filteredLessons.filter(l => l.unit === 1);
   const chapter2Lessons = filteredLessons.filter(l => l.unit === 2);
   const chapter3Lessons = filteredLessons.filter(l => l.unit === 3);
+  const chapter4Lessons = filteredLessons.filter(l => l.unit === 4);
 
   const completedCount = profile?.completedLessons?.length || 0;
   const totalLessons = LESSONS.length;
@@ -990,6 +994,99 @@ function StudentDashboard() {
               })}
             </div>
           </div>
+
+          {/* CHAPTER 4: WEB AND MEDIA DESIGN */}
+          <div className="mb-12">
+            <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-teal-950 to-indigo-950 p-6 sm:p-8 text-white shadow-xl mb-6 border border-white/10">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div>
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-400/20 border border-teal-300/30 text-teal-200 text-xs font-extrabold mb-3">
+                    <Layers size={14} />
+                    <span>{t('UNIT 4 • FULL INTERACTIVE STUDIO', 'الوحدة الرابعة • الاستوديو التفاعلي الكامل', lang)}</span>
+                  </div>
+                  <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
+                    {t('Chapter 4: Web and Media Design', 'الوحدة الرابعة: تصميم الويب والوسائط', lang)}
+                  </h2>
+                  <p className="text-teal-100/80 text-sm mt-2 max-w-2xl">
+                    {t(
+                      'Interactive Labs, CRAP & UCD Playground, Analytics Simulator, PDCA/A-B Testing, 80+ Ministry Practice Questions & Timed Quizzes.',
+                      'معامل تفاعلية، ساحة CRAP و UCD، محاكي التحليلات، دورة PDCA واختبار A/B، وأكثر من 80 سؤالاً وزارياً واختبارات موقوتة.',
+                      lang
+                    )}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2.5 shrink-0">
+                  <button
+                    onClick={() => navigate('/chapter4-review')}
+                    className="px-4 py-2.5 rounded-xl bg-white text-slate-900 font-extrabold text-xs sm:text-sm hover:bg-teal-50 transition-all shadow-md"
+                  >
+                    {t('Study Studio & Labs', 'استوديو الشرح والمعامل', lang)}
+                  </button>
+                  <button
+                    onClick={() => navigate('/chapter4-practice')}
+                    className="px-4 py-2.5 rounded-xl bg-teal-500/25 hover:bg-teal-500/35 text-white border border-teal-300/30 font-bold text-xs sm:text-sm transition-all"
+                  >
+                    {t('Ministry Practice Bank', 'بنك أسئلة الوزارة', lang)}
+                  </button>
+                  <button
+                    onClick={() => navigate('/chapter4-quiz')}
+                    className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-black text-xs sm:text-sm transition-all shadow-md"
+                  >
+                    {t('Chapter 4 Real Quiz', 'اختبار الوحدة الرابعة', lang)}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {chapter4Lessons.map((lesson, idx) => {
+                const done = completed.includes(lesson.id);
+                return (
+                  <motion.div
+                    key={lesson.id}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: idx * 0.05 }}
+                    className="group rounded-2xl bg-white border border-slate-200 hover:border-teal-400 hover:shadow-lg transition-all p-5 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-3">
+                        <span className="px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-black border border-teal-200">
+                          {lesson.lesson_number}
+                        </span>
+                        {done && (
+                          <span className="inline-flex items-center gap-1 text-emerald-600 text-xs font-bold">
+                            <CheckCircle size={14} />
+                            {t('Done', 'مكتمل', lang)}
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="font-extrabold text-slate-900 text-base leading-snug mb-2">
+                        {lang === 'ar' ? lesson.title_ar : lesson.title_en}
+                      </h3>
+                      <p className="text-xs text-slate-500 line-clamp-2 mb-4">
+                        {lang === 'ar' ? lesson.sections[0]?.content_ar : lesson.sections[0]?.content_en}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2 pt-3 border-t border-slate-100">
+                      <button
+                        onClick={() => navigate(`/lesson/${lesson.id}`)}
+                        className="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-teal-700 text-white text-xs font-bold transition-colors"
+                      >
+                        {t('Study Lesson', 'ادرس الدرس', lang)}
+                      </button>
+                      <button
+                        onClick={() => navigate(`/chapter4-quiz?lesson=${lesson.id}`)}
+                        className="py-2 px-3 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-bold transition-colors"
+                      >
+                        {t('Quiz', 'اختبار', lang)}
+                      </button>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1132,6 +1229,45 @@ function LessonViewer() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <Lesson2BookletPdf />
+        </div>
+      </div>
+    );
+  }
+
+  if (lesson.unit === 4) {
+    return (
+      <div className="min-h-screen bg-slate-50">
+        <Chapter4ReviewBooklet initialLesson={lesson.id as '4-1' | '4-2' | '4-3' | '4-4'} />
+        <div className="sticky bottom-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-4 sm:px-8 py-3.5 shadow-lg">
+          <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <button
+              onClick={() => navigate(`/chapter4-practice?lesson=${lesson.id}`)}
+              className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold transition-colors"
+            >
+              {t('Practice Ministry Questions', 'تدرب على أسئلة الوزارة', lang)}
+            </button>
+            <div className="flex items-center gap-2.5">
+              <button
+                onClick={markComplete}
+                disabled={isCompleted}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${isCompleted
+                    ? 'bg-emerald-100 text-emerald-700 cursor-default'
+                    : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
+                  }`}
+              >
+                <CheckCircle size={16} />
+                <span>{isCompleted ? t('Completed (+50 XP)', 'مكتمل (+50 XP)', lang) : t('Mark Complete (+50 XP)', 'إتمام الدرس (+50 XP)', lang)}</span>
+              </button>
+              <button
+                onClick={() => navigate(`/chapter4-quiz?lesson=${lesson.id}`)}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all"
+              >
+                <Award size={16} />
+                <span>{t('Take Lesson Quiz', 'ابدأ اختبار الدرس', lang)}</span>
+                <ArrowRight size={15} className={lang === 'ar' ? 'rotate-180' : ''} />
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -1896,6 +2032,22 @@ function Assessment() {
   const { lessonId } = useParams<{ lessonId: string }>();
   const { user, profile, lang } = React.useContext(AppContext);
   const navigate = useNavigate();
+
+  if (
+    lessonId === '4-1' ||
+    lessonId === '4-2' ||
+    lessonId === '4-3' ||
+    lessonId === '4-4' ||
+    lessonId === '4-all'
+  ) {
+    return (
+      <Chapter4RealQuiz
+        initialLesson={
+          lessonId === '4-all' ? 'ALL' : (lessonId as '4-1' | '4-2' | '4-3' | '4-4')
+        }
+      />
+    );
+  }
 
   const lesson = LESSONS.find(l => l.id === lessonId);
   const questions = QUIZ_QUESTIONS.filter(q => matchLessonId(q.lesson, lessonId || ''));
@@ -2893,7 +3045,11 @@ function TutorDashboard() {
 
                             <td className="p-4">
                               <span className="text-slate-700 font-bold text-sm block">
-                                {l ? (lang === 'ar' ? l.title_ar : l.title_en) : `Lesson ${res.lessonId}`}
+                                {l
+                                  ? (lang === 'ar' ? l.title_ar : l.title_en)
+                                  : ((res as any).quizTitle_ar || (res as any).quizTitle_en)
+                                    ? (lang === 'ar' ? (res as any).quizTitle_ar : (res as any).quizTitle_en)
+                                    : `Lesson ${res.lessonId}`}
                               </span>
                               {l && <span className="text-slate-400 text-xs font-semibold">{t('Unit', 'الوحدة', lang)} {l.unit} • {l.lesson_number}</span>}
                             </td>
@@ -3085,8 +3241,11 @@ function TutorDashboard() {
       <AnimatePresence>
         {inspectSubmission && (() => {
           const l = lessonLookup(inspectSubmission.lessonId);
-          // For ch2-real-quiz, use the saved questionSnapshot from Firestore; otherwise use QUIZ_QUESTIONS
-          const isRealQuiz = inspectSubmission.lessonId === 'ch2-real-quiz';
+          // For ch2-real-quiz / ch3-* / ch4-*, use the saved questionSnapshot from Firestore; otherwise use QUIZ_QUESTIONS
+          const isRealQuiz =
+            inspectSubmission.lessonId === 'ch2-real-quiz' ||
+            inspectSubmission.lessonId.startsWith('ch3-') ||
+            inspectSubmission.lessonId.startsWith('ch4-');
           const lessonQuestions = isRealQuiz
             ? ((inspectSubmission as any).questionSnapshot || []).map((s: any) => ({
               ...s,
@@ -3828,6 +3987,9 @@ export default function App() {
               <Route path="/chapter3-practice" element={<Protected><Chapter3Practice /></Protected>} />
               <Route path="/chapter3-quiz" element={<Protected><Chapter3RealQuiz /></Protected>} />
               <Route path="/chapter3-review" element={<Protected><Chapter3ReviewBooklet /></Protected>} />
+              <Route path="/chapter4-practice" element={<Protected><Chapter4Practice /></Protected>} />
+              <Route path="/chapter4-quiz" element={<Protected><Chapter4RealQuiz /></Protected>} />
+              <Route path="/chapter4-review" element={<Protected><Chapter4ReviewBooklet /></Protected>} />
               <Route path="/sprix-arrays" element={<Protected><SprixArrayInteractive /></Protected>} />
               <Route path="/python-review" element={<Protected><PythonReview /></Protected>} />
             </Routes>

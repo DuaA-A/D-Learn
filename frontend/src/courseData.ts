@@ -1867,6 +1867,223 @@ $$\text{حجم الخطر} = \text{التأثير} \times \text{الاحتمال
       },
     ],
   },
+  // ==================== UNIT 4 ====================
+  {
+    id: "4-1",
+    unit: 4,
+    lesson_number: "4-1",
+    title_en: "Web and Media Design: Media Types & Roles",
+    title_ar: "تصميم الويب والوسائط: أنواع الوسائط وأدوارها",
+    learning_objectives_en: [
+      "Identify the 5 core web media types: Text, Images, Video, Audio, and Animation.",
+      "Compare the strengths, limitations, and ideal use cases of each medium.",
+      "Select balanced media combinations that preserve speed, clarity, and accessibility.",
+    ],
+    learning_objectives_ar: [
+      "تحديد أنواع الوسائط الخمسة الأساسية في الويب: النص، الصور، الفيديو، الصوت، والرسوم المتحركة.",
+      "المقارنة بين مميزات وقيود وحالات الاستخدام المثالية لكل وسيط.",
+      "اختيار مزيج وسائط متوازن يحافظ على سرعة التحميل والوضوح وإمكانية الوصول.",
+    ],
+    key_terms: [
+      {
+        term_en: "Multimedia Mix",
+        term_ar: "مزيج الوسائط المتعددة",
+        def_en: "Combining Text, Images, Video, Audio, and Animation purposefully according to goal, audience, and bandwidth.",
+        def_ar: "الجمع الهادف بين النص والصور والفيديو والصوت والرسوم المتحركة حسب الهدف والجمهور وسرعة التحميل.",
+      },
+      {
+        term_en: "Accessibility",
+        term_ar: "إمكانية الوصول",
+        def_en: "Ensuring media stays usable for everyone, including alt text for images and captions/transcripts for audio & video.",
+        def_ar: "ضمان قابلية استخدام الوسائط للجميع عبر النص البديل للصور والتفريغ أو الترجمة للصوت والفيديو.",
+      },
+    ],
+    sections: [
+      {
+        heading_en: "The 5 Core Web Media Types",
+        heading_ar: "أنواع الوسائط الخمسة الأساسية في الويب",
+        content_en: "Text delivers precision and credibility; Images create instant visual impact; Video shows real step-by-step action; Audio adds emotion and hands-free guidance; Animation explains abstract changes over time.",
+        content_ar: "النص يقدم الدقة والموثوقية؛ الصور تصنع انطباعاً بصرياً فورياً؛ الفيديو يشرح الخطوات الحقيقية؛ الصوت يضيف المشاعر والتوجيه؛ والرسوم المتحركة تبسط المفاهيم المجردة.",
+      },
+    ],
+    pause_and_think: [
+      {
+        q_en: "Why shouldn't every page auto-play large 4K videos?",
+        q_ar: "لماذا لا يجب تشغيل فيديوهات 4K تلقائياً في كل صفحة؟",
+        a_en: "It slows down loading, drains mobile data, and distracts users.",
+        a_ar: "لأنه يبطئ التحميل ويستهلك باقة الإنترنت ويشتت انتباه المستخدم.",
+      },
+    ],
+    exam_style_questions: [
+      {
+        q_en: "Which medium carries the highest precision and smallest file size while remaining searchable? A) Video, B) Text, C) Audio, D) Animation.",
+        q_ar: "أي وسيط ينقل أعلى دقة بأصغر حجم ملف ويسهل البحث فيه؟ أ) الفيديو، ب) النص، ج) الصوت، د) الرسوم المتحركة.",
+        type: "MCQ",
+      },
+    ],
+  },
+  {
+    id: "4-2",
+    unit: 4,
+    lesson_number: "4-2",
+    title_en: "User-Centered Design (UCD) & CRAP Principles",
+    title_ar: "التصميم المتمركز حول المستخدم (UCD) ومبادئ CRAP",
+    learning_objectives_en: [
+      "Apply User-Centered Design (UCD) using Personas and grayscale Wireframes.",
+      "Apply the 4 CRAP principles: Contrast, Repetition, Alignment, and Proximity.",
+      "Design inclusive interfaces following Accessibility standards.",
+    ],
+    learning_objectives_ar: [
+      "تطبيق التصميم المتمركز حول المستخدم (UCD) باستخدام الشخصيات (Persona) والمخطط الهيكلي (Wireframe).",
+      "تطبيق مبادئ CRAP الأربعة: التباين، التكرار، المحاذاة، والتقارب.",
+      "تصميم واجهات شاملة تراعي معايير إمكانية الوصول (Accessibility).",
+    ],
+    key_terms: [
+      {
+        term_en: "Persona",
+        term_ar: "شخصية المستخدم (Persona)",
+        def_en: "A research-based archetype representing target users, their goals, and their pain points.",
+        def_ar: "نموذج افتراضي قائم على البحث يمثل المستخدم المستهدف وأهدافه وتحدياته.",
+      },
+      {
+        term_en: "CRAP Principles",
+        term_ar: "مبادئ CRAP",
+        def_en: "Contrast, Repetition, Alignment, and Proximity — four pillars for clear visual hierarchy.",
+        def_ar: "التباين والتكرار والمحاذاة والتقارب — أربع ركائز لوضوح وتنظيم واجهة الويب.",
+      },
+    ],
+    sections: [
+      {
+        heading_en: "From Persona to Wireframe to CRAP",
+        heading_ar: "من الشخصية إلى المخطط الهيكلي إلى CRAP",
+        content_en: "Start with who the user is (Persona), organize layout blocks in grayscale (Wireframe: Header, Nav, Main, Footer), then polish clarity with Contrast, Repetition, Alignment, and Proximity.",
+        content_ar: "ابدأ بفهم المستخدم (Persona)، ثم رتب البنية بالأبيض والأسود (Wireframe)، ثم اضبط الوضوح عبر التباين والتكرار والمحاذاة والتقارب.",
+      },
+    ],
+    pause_and_think: [
+      {
+        q_en: "Why are wireframes usually drawn without final colors?",
+        q_ar: "لماذا تُرسم المخططات الهيكلية بدون ألوان نهائية؟",
+        a_en: "To focus on structure and information priority without visual distraction.",
+        a_ar: "للتركيز على ترتيب العناصر وأولويات المعلومات دون تشتيت بالألوان.",
+      },
+    ],
+    exam_style_questions: [
+      {
+        q_en: "Grouping a form label next to its own input box demonstrates which CRAP principle? A) Contrast, B) Repetition, C) Alignment, D) Proximity.",
+        q_ar: "تقريب عنوان حقل الإدخال من مربعه الخاص يطبق أي مبدأ من CRAP؟ أ) التباين، ب) التكرار، ج) المحاذاة، د) التقارب.",
+        type: "MCQ",
+      },
+    ],
+  },
+  {
+    id: "4-3",
+    unit: 4,
+    lesson_number: "4-3",
+    title_en: "Analytics & Evaluation: Data-Driven Design",
+    title_ar: "التحليل والتقييم: التصميم القائم على البيانات",
+    learning_objectives_en: [
+      "Distinguish Quantitative metrics (Page Views, Users, Bounce Rate, CVR) from Qualitative methods.",
+      "Calculate Conversion Rate (CVR) accurately.",
+      "Explain Usability Testing and Heuristic Evaluation and interpret metrics in context.",
+    ],
+    learning_objectives_ar: [
+      "التمييز بين المؤشرات الكمية (الصفحات المشاهدة، المستخدمون، معدل الارتداد، معدل التحويل) والطرق النوعية.",
+      "حساب معدل التحويل (CVR) بدقة.",
+      "شرح اختبار قابلية الاستخدام والتقييم الإرشادي وتفسير الأرقام حسب سياق الصفحة وأداة القياس.",
+    ],
+    key_terms: [
+      {
+        term_en: "Conversion Rate (CVR)",
+        term_ar: "معدل التحويل (CVR)",
+        def_en: "(Number of conversions / Total visits) × 100 — measures how effectively visitors complete a goal.",
+        def_ar: "(عدد التحويلات ÷ إجمالي الزيارات) × 100 — يقيس نسبة الزوار الذين أتموا الهدف المطلوب.",
+      },
+      {
+        term_en: "Bounce Rate",
+        term_ar: "معدل الارتداد",
+        def_en: "Percentage of sessions where the user leaves after viewing only one page.",
+        def_ar: "نسبة الجلسات التي يغادر فيها المستخدم بعد مشاهدة صفحة واحدة فقط.",
+      },
+    ],
+    sections: [
+      {
+        heading_en: "Numbers + Why = Full Evaluation",
+        heading_ar: "الأرقام + السبب = التقييم الكامل",
+        content_en: "Quantitative analytics reveal what happens and where users drop off; qualitative Usability Testing and Heuristic Evaluation explain why.",
+        content_ar: "التحليلات الكمية تكشف ماذا يحدث وأين يتعثر الزوار، بينما اختبار قابلية الاستخدام والتقييم الإرشادي يفسران السبب.",
+      },
+    ],
+    pause_and_think: [
+      {
+        q_en: "Why should you check an analytics tool's exact formula for Bounce Rate?",
+        q_ar: "لماذا يجب مراجعة تعريف أداة التحليل لمعدل الارتداد؟",
+        a_en: "Different analytics tools calculate metrics slightly differently, and page goals matter.",
+        a_ar: "لأن طرق الحساب تختلف بين الأدوات ويجب ربط الرقم بهدف الصفحة.",
+      },
+    ],
+    exam_style_questions: [
+      {
+        q_en: "If 2,000 visits produce 40 purchases, what is CVR? A) 0.2%, B) 2%, C) 20%, D) 5%.",
+        q_ar: "إذا أنتجت 2000 زيارة 40 عملية شراء، فما معدل التحويل CVR؟ أ) 0.2%، ب) 2%، ج) 20%، د) 5%.",
+        type: "MCQ",
+      },
+    ],
+  },
+  {
+    id: "4-4",
+    unit: 4,
+    lesson_number: "4-4",
+    title_en: "Continuous Improvement: PDCA, Design Thinking & A/B Testing",
+    title_ar: "التحسين المستمر: PDCA والتفكير التصميمي واختبار A/B",
+    learning_objectives_en: [
+      "Apply the 4-step PDCA cycle (Plan, Do, Check, Act) to ongoing website optimization.",
+      "Follow the 5 non-linear phases of Design Thinking (Empathize, Define, Ideate, Prototype, Test).",
+      "Design valid A/B tests by changing one element at a time and waiting for sufficient data.",
+    ],
+    learning_objectives_ar: [
+      "تطبيق دورة PDCA ذات الخطوات الأربع (خطط، نفذ، تحقق، تصرف) في التحسين المستمر.",
+      "تتبع المراحل الخمس غير الخطية للتفكير التصميمي (تعاطف، تعريف، أفكار، نموذج أولي، اختبار).",
+      "تصميم اختبارات A/B صحيحة بتغيير عنصر واحد فقط وانتظار بيانات كافية.",
+    ],
+    key_terms: [
+      {
+        term_en: "PDCA Cycle",
+        term_ar: "دورة PDCA",
+        def_en: "Plan → Do → Check → Act: continuous iterative quality improvement loop.",
+        def_ar: "خطط ← نفذ ← تحقق ← تصرف: حلقة متكررة للتحسين المستمر.",
+      },
+      {
+        term_en: "A/B Testing",
+        term_ar: "اختبار A/B",
+        def_en: "Comparing two versions (A and B) with only ONE element changed using live user data.",
+        def_ar: "مقارنة نسختين (A و B) بتغيير عنصر واحد فقط بالاعتماد على بيانات حقيقية.",
+      },
+    ],
+    sections: [
+      {
+        heading_en: "PDCA + Design Thinking + A/B Testing",
+        heading_ar: "تكامل PDCA والتفكير التصميمي واختبار A/B",
+        content_en: "Websites are never truly finished at launch. PDCA drives steady iteration, Design Thinking uncovers user-centered solutions, and A/B Testing proves which single change performs better.",
+        content_ar: "الموقع لا ينتهي عند الإطلاق؛ دورة PDCA تدير التحسين المستمر، والتفكير التصميمي يبتكر حلولاً متمحورة حول المستخدم، واختبار A/B يحسم الأفضل بالأرقام.",
+      },
+    ],
+    pause_and_think: [
+      {
+        q_en: "Why must an A/B test change only one element at a time?",
+        q_ar: "لماذا يجب تغيير عنصر واحد فقط في اختبار A/B؟",
+        a_en: "Otherwise you cannot tell which change caused the difference in performance.",
+        a_ar: "وإلا فلن نتمكن من معرفة أي تغيير تسبب في فرق الأداء.",
+      },
+    ],
+    exam_style_questions: [
+      {
+        q_en: "Which Design Thinking phase builds quick low-cost drafts to test ideas early? A) Empathize, B) Define, C) Prototype, D) Act.",
+        q_ar: "أي مرحلة في التفكير التصميمي تبني نماذج سريعة منخفضة التكلفة لاختبار الأفكار مبكراً؟ أ) التعاطف، ب) التعريف، ج) النماذج الأولية، د) تصرف.",
+        type: "MCQ",
+      },
+    ],
+  },
 ];
 
 // ==================== ALL QUIZ QUESTIONS ====================

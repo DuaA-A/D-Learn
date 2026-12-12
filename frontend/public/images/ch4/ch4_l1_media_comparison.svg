@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="920" height="480" rx="20" fill="url(#bg)"/>
+  <text x="460" y="42" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800">5 Media Types &amp; Characteristics (أنواع الوسائط الخمسة)</text>
+  <text x="460" y="68" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">One-Way (أحادي الاتجاه) vs Two-Way (ثنائي الاتجاه) · Ministry Unit 4-1</text>
+
+  <!-- One-Way Banner -->
+  <rect x="28" y="88" width="520" height="32" rx="8" fill="#1e3a8a" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="288" y="109" text-anchor="middle" fill="#bfdbfe" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">ONE-WAY MEDIA (Sender → Receiver Only · أحادي الاتجاه)</text>
+
+  <!-- Two-Way Banner -->
+  <rect x="564" y="88" width="328" height="32" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="728" y="109" text-anchor="middle" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">TWO-WAY / INTERACTIVE (ثنائي الاتجاه)</text>
+
+  <!-- Card 1: TV -->
+  <rect x="28" y="136" width="164" height="312" rx="14" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+  <rect x="44" y="152" width="132" height="34" rx="8" fill="#2563eb"/>
+  <text x="110" y="174" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800">TV · التلفزيون</text>
+  <text x="110" y="212" text-anchor="middle" fill="#93c5fd" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Video + Audio</text>
+  <text x="110" y="230" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">(فيديو + صوت)</text>
+  <line x1="44" y1="248" x2="176" y2="248" stroke="#1e40af" stroke-width="1"/>
+  <text x="110" y="274" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">✓ Reaches millions</text>
+  <text x="110" y="294" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">simultaneously</text>
+  <text x="110" y="324" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">✓ Sight + Hearing</text>
+  <text x="110" y="362" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">✗ One-way only</text>
+  <rect x="42" y="394" width="136" height="36" rx="8" fill="#0f172a" stroke="#3b82f6"/>
+  <text x="110" y="416" text-anchor="middle" fill="#93c5fd" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Goal: Wide Reach</text>
+
+  <!-- Card 2: Radio -->
+  <rect x="206" y="136" width="164" height="312" rx="14" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="222" y="152" width="132" height="34" rx="8" fill="#0284c7"/>
+  <text x="288" y="174" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800">Radio · الراديو</text>
+  <text x="288" y="212" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Audio Only</text>
+  <text x="288" y="230" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">(صوت فقط)</text>
+  <line x1="222" y1="248" x2="354" y2="248" stroke="#0369a1" stroke-width="1"/>
+  <text x="288" y="274" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">✓ Listen on the move</text>
+  <text x="288" y="294" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">alongside other tasks</text>
+  <text x="288" y="324" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">✓ Appeals to hearing</text>
+  <text x="288" y="362" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">✗ One-way · No visuals</text>
+  <rect x="220" y="394" width="136" height="36" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="288" y="416" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Goal: Mobile Audio</text>
+
+  <!-- Card 3: Newspaper -->
+  <rect x="384" y="136" width="164" height="312" rx="14" fill="#172554" stroke="#818cf8" stroke-width="1.5"/>
+  <rect x="400" y="152" width="132" height="34" rx="8" fill="#4f46e5"/>
+  <text x="466" y="174" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">Newspaper · الصحيفة</text>
+  <text x="466" y="212" text-anchor="middle" fill="#c7d2fe" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Text + Images</text>
+  <text x="466" y="230" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">(نصوص + صور)</text>
+  <line x1="400" y1="248" x2="532" y2="248" stroke="#4338ca" stroke-width="1"/>
+  <text x="466" y="274" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">✓ Physical printed copy</text>
+  <text x="466" y="294" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">✓ Zero Internet needed</text>
+  <text x="466" y="324" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">✓ Always readable</text>
+  <text x="466" y="362" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">✗ One-way · Static print</text>
+  <rect x="398" y="394" width="136" height="36" rx="8" fill="#0f172a" stroke="#818cf8"/>
+  <text x="466" y="416" text-anchor="middle" fill="#c7d2fe" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Goal: Offline Print</text>
+
+  <!-- Card 4: Website -->
+  <rect x="564" y="136" width="156" height="312" rx="14" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <rect x="578" y="152" width="128" height="34" rx="8" fill="#059669"/>
+  <text x="642" y="174" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">Website · الموقع</text>
+  <text x="642" y="212" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">All 4 Media Types</text>
+  <text x="642" y="230" text-anchor="middle" fill="#d1fae5" font-family="Segoe UI, Arial, sans-serif" font-size="11">(نص+صورة+فيديو+صوت)</text>
+  <line x1="578" y1="248" x2="706" y2="248" stroke="#047857" stroke-width="1"/>
+  <text x="642" y="274" text-anchor="middle" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="11">✓ Update anytime</text>
+  <text x="642" y="294" text-anchor="middle" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="11">✓ Global + No install</text>
+  <text x="642" y="314" text-anchor="middle" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="11">✓ Forms/Comments (2-way)</text>
+  <text x="642" y="352" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">! Needs Net &amp; user visit</text>
+  <rect x="576" y="394" width="132" height="36" rx="8" fill="#022c22" stroke="#34d399"/>
+  <text x="642" y="416" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Goal: Detailed Hub</text>
+
+  <!-- Card 5: SNS -->
+  <rect x="736" y="136" width="156" height="312" rx="14" fill="#3b0764" stroke="#c084fc" stroke-width="1.5"/>
+  <rect x="750" y="152" width="128" height="34" rx="8" fill="#9333ea"/>
+  <text x="814" y="174" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">SNS · التواصل</text>
+  <text x="814" y="212" text-anchor="middle" fill="#e9d5ff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">All 4 Media Types</text>
+  <text x="814" y="230" text-anchor="middle" fill="#f3e8ff" font-family="Segoe UI, Arial, sans-serif" font-size="11">(تفاعلي بالكامل)</text>
+  <line x1="750" y1="248" x2="878" y2="248" stroke="#7e22ce" stroke-width="1"/>
+  <text x="814" y="274" text-anchor="middle" fill="#faf5ff" font-family="Segoe UI, Arial, sans-serif" font-size="11">✓ Fastest rapid spread</text>
+  <text x="814" y="294" text-anchor="middle" fill="#faf5ff" font-family="Segoe UI, Arial, sans-serif" font-size="11">✓ Users post &amp; share</text>
+  <text x="814" y="314" text-anchor="middle" fill="#faf5ff" font-family="Segoe UI, Arial, sans-serif" font-size="11">✓ True Two-Way</text>
+  <text x="814" y="352" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">! Needs Net &amp; account</text>
+  <rect x="748" y="394" width="132" height="36" rx="8" fill="#1e1b4b" stroke="#c084fc"/>
+  <text x="814" y="416" text-anchor="middle" fill="#e9d5ff" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Goal: Word of Mouth</text>
+</svg>
