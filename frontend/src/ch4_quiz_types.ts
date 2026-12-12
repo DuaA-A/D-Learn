@@ -3,6 +3,7 @@
 // ============================================================
 
 import type { Ch4LessonId } from './ch4_review_types';
+export type { Ch4LessonId };
 
 export interface Ch4QuizMcq {
   id: string;

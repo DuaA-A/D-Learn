@@ -1040,7 +1040,7 @@ function StudentDashboard() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
               {chapter4Lessons.map((lesson, idx) => {
-                const done = completed.includes(lesson.id);
+                const done = profile?.completedLessons?.includes(lesson.id);
                 return (
                   <motion.div
                     key={lesson.id}
@@ -1251,8 +1251,8 @@ function LessonViewer() {
                 onClick={markComplete}
                 disabled={isCompleted}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${isCompleted
-                    ? 'bg-emerald-100 text-emerald-700 cursor-default'
-                    : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
+                  ? 'bg-emerald-100 text-emerald-700 cursor-default'
+                  : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
                   }`}
               >
                 <CheckCircle size={16} />
@@ -2033,22 +2033,6 @@ function Assessment() {
   const { user, profile, lang } = React.useContext(AppContext);
   const navigate = useNavigate();
 
-  if (
-    lessonId === '4-1' ||
-    lessonId === '4-2' ||
-    lessonId === '4-3' ||
-    lessonId === '4-4' ||
-    lessonId === '4-all'
-  ) {
-    return (
-      <Chapter4RealQuiz
-        initialLesson={
-          lessonId === '4-all' ? 'ALL' : (lessonId as '4-1' | '4-2' | '4-3' | '4-4')
-        }
-      />
-    );
-  }
-
   const lesson = LESSONS.find(l => l.id === lessonId);
   const questions = QUIZ_QUESTIONS.filter(q => matchLessonId(q.lesson, lessonId || ''));
 
@@ -2135,6 +2119,22 @@ function Assessment() {
       handleSubmitToFirebase();
     }
   }, [isFinished, submitted, submitting, user, profile]);
+
+  if (
+    lessonId === '4-1' ||
+    lessonId === '4-2' ||
+    lessonId === '4-3' ||
+    lessonId === '4-4' ||
+    lessonId === '4-all'
+  ) {
+    return (
+      <Chapter4RealQuiz
+        initialLesson={
+          lessonId === '4-all' ? 'ALL' : (lessonId as '4-1' | '4-2' | '4-3' | '4-4')
+        }
+      />
+    );
+  }
 
   if (!lesson) return <div className="min-h-screen bg-slate-50 flex items-center justify-center text-primary-navy font-bold">Lesson not found</div>;
 
@@ -2424,7 +2424,7 @@ function Assessment() {
 // TUTOR / MASTER ADMIN CONTROL CENTER
 // ============================================================
 function TutorDashboard() {
-  const { lang, profile, loadingProfile } = React.useContext(AppContext);
+  const { lang, profile, loadingProfile, ch1ExamUnlocked } = React.useContext(AppContext);
   const navigate = useNavigate();
 
   const [students, setStudents] = useState<UserProfile[]>([]);
@@ -3839,7 +3839,6 @@ function TutorDashboard() {
             onClick={async () => {
               setActionLoading(true);
               try {
-                const { ch1ExamUnlocked } = React.useContext(AppContext);
                 const { updateDoc, doc } = await import('firebase/firestore');
                 await updateDoc(doc(db, 'settings', 'exam_locks'), { ch1ExamUnlocked: !ch1ExamUnlocked });
               } catch (e) {
@@ -3849,21 +3848,22 @@ function TutorDashboard() {
                 setActionLoading(false);
               }
             }}
-            className={`px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all shadow-sm ${React.useContext(AppContext).ch1ExamUnlocked
+            className={`px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all shadow-sm ${ch1ExamUnlocked
               ? 'bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 hover:shadow-md'
               : 'bg-teal-50 text-teal-700 border border-teal-200 hover:bg-teal-100 hover:shadow-md'
               }`}
           >
-            {React.useContext(AppContext).ch1ExamUnlocked ? (
-              <><Lock size={16} /> {lang === 'ar' ? 'إغلاق الامتحان للجميع' : 'Lock for All Students'}</>
-            ) : (
-              <><Check size={16} /> {lang === 'ar' ? 'إتاحة الامتحان للجميع' : 'Unlock for All Students'}</>
+              {
+                ch1ExamUnlocked?(
+              <> <Lock size={16} /> {lang === 'ar' ? 'إغلاق الامتحان للجميع' : 'Lock for All Students'}</>
+          ) : (
+          <><Check size={16} /> {lang === 'ar' ? 'إتاحة الامتحان للجميع' : 'Unlock for All Students'}</>
             )}
-          </button>
-        </div>
+        </button>
       </div>
-
     </div>
+
+    </div >
   );
 }
 

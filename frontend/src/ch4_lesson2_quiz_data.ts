@@ -1,4 +1,4 @@
-import { Ch4QuizMcq, Ch4QuizWritten } from './ch4_quiz_types';
+import type { Ch4QuizMcq, Ch4QuizWritten } from './ch4_quiz_types';
 
 export const CH4_L2_QUIZ_MCQS: Ch4QuizMcq[] = [
   {

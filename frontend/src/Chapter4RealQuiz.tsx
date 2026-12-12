@@ -16,7 +16,7 @@ import {
 import { addDoc, collection, doc, getDoc, updateDoc } from 'firebase/firestore';
 import { db } from './firebase';
 import { AppContext } from './App';
-import { Ch4LessonId, Ch4QuizMcq, Ch4QuizWritten } from './ch4_quiz_types';
+import type { Ch4LessonId, Ch4QuizMcq, Ch4QuizWritten } from './ch4_quiz_types';
 import { CH4_L1_QUIZ_MCQS, CH4_L1_QUIZ_WRITTEN } from './ch4_lesson1_quiz_data';
 import { CH4_L2_QUIZ_MCQS, CH4_L2_QUIZ_WRITTEN } from './ch4_lesson2_quiz_data';
 import { CH4_L3_QUIZ_MCQS, CH4_L3_QUIZ_WRITTEN } from './ch4_lesson3_quiz_data';
@@ -212,7 +212,7 @@ export default function Chapter4RealQuiz({
 
         await addDoc(collection(db, 'assessment_results'), {
           userId: user.uid,
-          userName: profile?.name || user.displayName || 'Student',
+          userName: profile?.displayName || user.displayName || 'Student',
           userEmail: user.email || '',
           lessonId: meta.lessonId,
           quizTitle_ar: meta.title_ar,
@@ -294,11 +294,10 @@ export default function Chapter4RealQuiz({
 
             <div className="flex items-center gap-2.5">
               <div
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl font-black text-sm border ${
-                  timeLeft < 120
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl font-black text-sm border ${timeLeft < 120
                     ? 'bg-rose-500/20 border-rose-400/40 text-rose-200 animate-pulse'
                     : 'bg-white/10 border-white/15 text-teal-100'
-                }`}
+                  }`}
               >
                 <Clock className="w-4 h-4" />
                 <span>{formatTime(timeLeft)}</span>
@@ -328,11 +327,10 @@ export default function Chapter4RealQuiz({
                 key={sc}
                 type="button"
                 onClick={() => resetQuizForScope(sc)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
-                  scope === sc
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${scope === sc
                     ? 'bg-white text-slate-900 shadow-lg'
                     : 'bg-white/10 text-white hover:bg-white/20 border border-white/15'
-                }`}
+                  }`}
               >
                 {isAr ? SCOPE_META[sc].label_ar : SCOPE_META[sc].label_en}
               </button>
@@ -393,13 +391,12 @@ export default function Chapter4RealQuiz({
                 return (
                   <div
                     key={q.id}
-                    className={`rounded-2xl bg-white border p-5 shadow-sm transition-all ${
-                      submitted
+                    className={`rounded-2xl bg-white border p-5 shadow-sm transition-all ${submitted
                         ? isRight
                           ? 'border-emerald-300 bg-emerald-50/20'
                           : 'border-rose-300 bg-rose-50/20'
                         : 'border-slate-200'
-                    }`}
+                      }`}
                   >
                     <div className="flex items-start justify-between gap-3 mb-3">
                       <span className="text-xs font-black px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">
