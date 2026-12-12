@@ -36,7 +36,7 @@ function parseLessonFilter(raw: string | null | undefined): LessonFilter {
   if (raw && (VALID_LESSONS as ReadonlyArray<string>).includes(raw)) {
     return raw as Ch4LessonId;
   }
-  return 'ALL';
+  return '4-1';
 }
 
 const LESSON_THEMES: Record<
@@ -271,14 +271,16 @@ export default function Chapter4ReviewBooklet({
   const [revealedAnswers, setRevealedAnswers] = useState<Record<string, boolean>>({});
   const [previewImage, setPreviewImage] = useState<{ src: string; caption: string } | null>(null);
 
+  const isSingleLessonLocked = embedded || Boolean(initialLesson);
+
   useEffect(() => {
-    if (embedded && initialLesson) {
-      setSelectedLesson(initialLesson);
-      setCurrentIndex(0);
-    } else if (!embedded) {
-      setSelectedLesson(parseLessonFilter(paramLesson));
-    }
-  }, [paramLesson, embedded, initialLesson]);
+      if (initialLesson) {
+        setSelectedLesson(initialLesson);
+        setCurrentIndex(0);
+      } else if (!embedded) {
+        setSelectedLesson(parseLessonFilter(paramLesson));
+      }
+    }, [paramLesson, embedded, initialLesson]);
 
   const [masteredCards, setMasteredCards] = useState<Record<string, boolean>>(() => {
     try {
@@ -317,12 +319,12 @@ export default function Chapter4ReviewBooklet({
     selectedLesson === 'ALL'
       ? allCards
       : selectedLesson === '4-1'
-      ? CHAPTER4_L1_REVIEW_FLASHCARDS
-      : selectedLesson === '4-2'
-      ? CHAPTER4_L2_REVIEW_FLASHCARDS
-      : selectedLesson === '4-3'
-      ? CHAPTER4_L3_REVIEW_FLASHCARDS
-      : CHAPTER4_L4_REVIEW_FLASHCARDS;
+        ? CHAPTER4_L1_REVIEW_FLASHCARDS
+        : selectedLesson === '4-2'
+          ? CHAPTER4_L2_REVIEW_FLASHCARDS
+          : selectedLesson === '4-3'
+            ? CHAPTER4_L3_REVIEW_FLASHCARDS
+            : CHAPTER4_L4_REVIEW_FLASHCARDS;
 
   const totalCards = cards.length;
 
@@ -382,12 +384,12 @@ export default function Chapter4ReviewBooklet({
     selectedLesson === 'ALL'
       ? ['media-mixer', 'crap-playground', 'analytics-detective', 'pdca-ab-lab']
       : selectedLesson === '4-1'
-      ? ['media-mixer']
-      : selectedLesson === '4-2'
-      ? ['crap-playground']
-      : selectedLesson === '4-3'
-      ? ['analytics-detective']
-      : ['pdca-ab-lab'];
+        ? ['media-mixer']
+        : selectedLesson === '4-2'
+          ? ['crap-playground']
+          : selectedLesson === '4-3'
+            ? ['analytics-detective']
+            : ['pdca-ab-lab'];
 
   return (
     <div className="min-h-screen bg-slate-50 text-primary-navy pb-20 print:bg-white print:pb-0" dir={dir(lang)}>
@@ -442,36 +444,45 @@ export default function Chapter4ReviewBooklet({
         </div>
       )}
 
-      {/* Toolbar: Lesson Filter + Mode Switcher + Print */}
+      {/* Toolbar: Lesson Filter (only when not locked to a single lesson) + Mode Switcher + Print */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         <div className="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm mb-6 flex flex-col lg:flex-row items-center justify-between gap-3 print:hidden">
-          <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200 w-full lg:w-auto">
-            {(['ALL', '4-1', '4-2', '4-3', '4-4'] as LessonFilter[]).map(lKey => {
-              const theme = LESSON_THEMES[lKey];
-              const isSelected = selectedLesson === lKey;
-              return (
-                <button
-                  key={lKey}
-                  type="button"
-                  onClick={() => handleSelectLesson(lKey)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer ${
-                    isSelected ? theme.activeTab : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
-                  }`}
-                >
-                  {lang === 'ar' ? theme.short_ar : theme.short_en}
-                </button>
-              );
-            })}
-          </div>
+          {!isSingleLessonLocked ? (
+            <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200 w-full lg:w-auto">
+              {(['4-1', '4-2', '4-3', '4-4'] as LessonFilter[]).map(lKey => {
+                const theme = LESSON_THEMES[lKey];
+                const isSelected = selectedLesson === lKey;
+                return (
+                  <button
+                    key={lKey}
+                    type="button"
+                    onClick={() => handleSelectLesson(lKey)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer ${isSelected ? theme.activeTab : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+                      }`}
+                  >
+                    {lang === 'ar' ? theme.short_ar : theme.short_en}
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="flex items-center gap-2">
+              <span className={`px-3 py-1.5 rounded-xl text-xs font-black border ${activeTheme.badge}`}>
+                {lang === 'ar' ? activeTheme.short_ar : activeTheme.short_en}
+              </span>
+              <span className="text-xs font-bold text-slate-500">
+                {lang === 'ar' ? activeTheme.name_ar : activeTheme.name_en}
+              </span>
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
               <button
                 type="button"
                 onClick={() => setViewMode('SLIDES')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer ${
-                  viewMode === 'SLIDES' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
-                }`}
+                className={`px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer ${viewMode === 'SLIDES' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                  }`}
               >
                 <Layers size={13} />
                 <span>{t('Slides', 'بطاقة ببطاقة', lang)}</span>
@@ -479,9 +490,8 @@ export default function Chapter4ReviewBooklet({
               <button
                 type="button"
                 onClick={() => setViewMode('BOOKLET')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer ${
-                  viewMode === 'BOOKLET' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
-                }`}
+                className={`px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer ${viewMode === 'BOOKLET' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                  }`}
               >
                 <BookOpen size={13} />
                 <span>{t('Booklet', 'عرض الملزمة', lang)}</span>
@@ -489,9 +499,8 @@ export default function Chapter4ReviewBooklet({
               <button
                 type="button"
                 onClick={() => setViewMode('LAB')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer ${
-                  viewMode === 'LAB' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
-                }`}
+                className={`px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer ${viewMode === 'LAB' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                  }`}
               >
                 <FlaskConical size={13} />
                 <span>{t('Interactive Labs', 'المختبر التفاعلي', lang)}</span>
@@ -551,13 +560,12 @@ export default function Chapter4ReviewBooklet({
                     type="button"
                     onClick={() => setCurrentIndex(idx)}
                     title={lang === 'ar' ? card.title_ar : card.title_en}
-                    className={`w-9 h-9 rounded-xl text-xs font-black transition-all flex items-center justify-center shrink-0 border cursor-pointer ${
-                      isCurrent
+                    className={`w-9 h-9 rounded-xl text-xs font-black transition-all flex items-center justify-center shrink-0 border cursor-pointer ${isCurrent
                         ? 'bg-slate-900 text-white border-slate-900 ring-2 ring-slate-400 scale-105'
                         : isMastered
-                        ? 'bg-emerald-600 text-white border-emerald-600'
-                        : 'border-blue-200 bg-blue-50/70 text-blue-900 hover:bg-blue-100'
-                    }`}
+                          ? 'bg-emerald-600 text-white border-emerald-600'
+                          : 'border-blue-200 bg-blue-50/70 text-blue-900 hover:bg-blue-100'
+                      }`}
                   >
                     {idx + 1}
                   </button>
@@ -734,9 +742,8 @@ function Ch4FlashcardView({
         <button
           type="button"
           onClick={onToggleMastery}
-          className={`px-4 py-2 rounded-xl text-xs font-black border transition-all cursor-pointer print:hidden ${
-            isMastered ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-300'
-          }`}
+          className={`px-4 py-2 rounded-xl text-xs font-black border transition-all cursor-pointer print:hidden ${isMastered ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-300'
+            }`}
         >
           {isMastered ? t('Mastered', 'تم إتقان البطاقة', lang) : t('Mark as Mastered', 'تحديد كبطاقة متقنة', lang)}
         </button>
