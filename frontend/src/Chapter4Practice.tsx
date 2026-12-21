@@ -67,7 +67,7 @@ export default function Chapter4Practice() {
     setLessonFilter(parseLessonParam(paramLesson));
   }, [paramLesson]);
 
-  const [typeFilter, setTypeFilter] = useState<'ALL' | 'MCQ' | 'WRITTEN'>('ALL');
+  const [typeFilter, setTypeFilter] = useState<'ALL' | 'MCQ' | 'TF' | 'MATCHING' | 'WRITTEN'>('ALL');
   const [difficultyFilter, setDifficultyFilter] = useState<'ALL' | 'EASY' | 'MEDIUM' | 'HARD'>('ALL');
   const [search, setSearch] = useState('');
   const [selectedOptions, setSelectedOptions] = useState<Record<string, 'A' | 'B' | 'C' | 'D'>>({});
@@ -109,6 +109,8 @@ export default function Chapter4Practice() {
 
   const activeMeta = LESSON_DESCRIPTIONS[lessonFilter];
   const mcqCount = lessonQuestions.filter(q => q.type === 'MCQ').length;
+  const tfCount = lessonQuestions.filter(q => q.type === 'TF').length;
+  const matchingCount = lessonQuestions.filter(q => q.type === 'MATCHING').length;
   const writtenCount = lessonQuestions.filter(q => q.type === 'WRITTEN').length;
 
   return (
@@ -124,10 +126,20 @@ export default function Chapter4Practice() {
             >
               {t('Back to Dashboard', 'العودة للرئيسية', lang)}
             </button>
-            <div className="flex items-center gap-2 text-xs font-bold">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
               <span className="px-3 py-1 rounded-full bg-blue-500/20 text-blue-200 border border-blue-400/30">
                 {mcqCount} {t('MCQ', 'اختيار من متعدد', lang)}
               </span>
+              {tfCount > 0 && (
+                <span className="px-3 py-1 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/30">
+                  {tfCount} {t('True/False', 'صح/خطأ', lang)}
+                </span>
+              )}
+              {matchingCount > 0 && (
+                <span className="px-3 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">
+                  {matchingCount} {t('Matching', 'توصيل', lang)}
+                </span>
+              )}
               <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
                 {writtenCount} {t('Written', 'مقالي', lang)}
               </span>
@@ -163,7 +175,7 @@ export default function Chapter4Practice() {
 
           <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
             <div className="flex flex-wrap gap-2">
-              {(['ALL', 'MCQ', 'WRITTEN'] as const).map(tp => (
+              {(['ALL', 'MCQ', 'TF', 'MATCHING', 'WRITTEN'] as const).map(tp => (
                 <button
                   key={tp}
                   type="button"
@@ -172,7 +184,15 @@ export default function Chapter4Practice() {
                     typeFilter === tp ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'
                   }`}
                 >
-                  {tp === 'ALL' ? t('All Types', 'كل الأنواع', lang) : tp === 'MCQ' ? t('MCQ', 'اختياري', lang) : t('Written', 'مقالي', lang)}
+                  {tp === 'ALL'
+                    ? t('All Types', 'كل الأنواع', lang)
+                    : tp === 'MCQ'
+                      ? t('MCQ', 'اختياري', lang)
+                      : tp === 'TF'
+                        ? t('True/False', 'صح/خطأ', lang)
+                        : tp === 'MATCHING'
+                          ? t('Matching', 'توصيل', lang)
+                          : t('Written', 'مقالي', lang)}
                 </button>
               ))}
               {(['ALL', 'EASY', 'MEDIUM', 'HARD'] as const).map(df => (
@@ -224,7 +244,13 @@ export default function Chapter4Practice() {
                       {q.lesson}
                     </span>
                     <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">
-                      {q.type === 'MCQ' ? t('MCQ', 'اختيار من متعدد', lang) : t('Written', 'سؤال مقالي', lang)}
+                      {q.type === 'MCQ'
+                        ? t('MCQ', 'اختيار من متعدد', lang)
+                        : q.type === 'TF'
+                          ? t('True / False', 'صح أم خطأ', lang)
+                          : q.type === 'MATCHING'
+                            ? t('Matching', 'توصيل', lang)
+                            : t('Written', 'سؤال مقالي', lang)}
                     </span>
                   </div>
                   <span className="text-[11px] font-bold text-slate-400">
@@ -236,7 +262,7 @@ export default function Chapter4Practice() {
                   {lang === 'ar' ? q.question_ar : q.question_en}
                 </h3>
 
-                {q.type === 'MCQ' && opts && (
+                {(q.type === 'MCQ' || q.type === 'TF' || q.type === 'MATCHING') && opts && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {opts.map(opt => {
                       const isThisSelected = selected === opt.key;
@@ -261,7 +287,7 @@ export default function Chapter4Practice() {
                   </div>
                 )}
 
-                {q.type === 'MCQ' && selected && (
+                {(q.type === 'MCQ' || q.type === 'TF' || q.type === 'MATCHING') && selected && (
                   <div
                     className={`p-3.5 rounded-xl border text-xs sm:text-sm font-bold ${
                       isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-950'

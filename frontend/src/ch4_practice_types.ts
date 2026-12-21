@@ -7,7 +7,7 @@ import type { Ch4LessonId } from './ch4_review_types';
 export interface Ch4PracticeQuestion {
   id: string;
   lesson: Ch4LessonId;
-  type: 'MCQ' | 'WRITTEN';
+  type: 'MCQ' | 'TF' | 'MATCHING' | 'WRITTEN';
   difficulty: 'EASY' | 'MEDIUM' | 'HARD';
   source_ar: string;
   source_en: string;
