@@ -1084,7 +1084,6 @@ function StudentDashboard() {
                             <div className="flex items-center gap-2 pt-3 border-t border-slate-100">
                               <button
                                 onClick={() => navigate(`/lesson/${lesson.id}`)}
-                                className="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-teal-700 text-white text-xs font-bold transition-colors"
                                 className="flex-1 py-2 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition-colors cursor-pointer"
                               >
                                 {t('Study Lesson', 'ادرس الدرس', lang)}
@@ -1097,10 +1096,8 @@ function StudentDashboard() {
                               </button>
                               <button
                                 onClick={() => navigate(`/chapter4-quiz?lesson=${lesson.id}`)}
-                                className="py-2 px-3 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-bold transition-colors"
                                 className="py-2 px-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors cursor-pointer"
                               >
-                                {t('Quiz', 'اختبار', lang)}
                                 {t('Quiz', 'كويز', lang)}
                               </button>
                             </div>
