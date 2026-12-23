@@ -14,469 +14,113 @@ import {
   GitBranch,
   HelpCircle,
   Layers,
+  Lightbulb,
   Printer,
   RefreshCw,
   ShieldAlert,
   Sparkles,
+  Table2,
 } from 'lucide-react';
 import { AppContext } from './App';
+import {
+  CH4_EXAM_TRAPS,
+  CH4_MASTER_STAGES,
+  type SplitSide,
+  type VisualGridItem,
+} from './ch4_master_revision_data';
 
 const t = (en: string, ar: string, lang: string) => (lang === 'ar' ? ar : en);
 const dir = (lang: string) => (lang === 'ar' ? 'rtl' : 'ltr');
 
-interface LinkedQuestion {
-  id: string;
-  tag_en: string;
-  tag_ar: string;
-  q_en: string;
-  q_ar: string;
-  a_en: string;
-  a_ar: string;
+const SIDE_TONES: Record<SplitSide['tone'], { wrap: string; badge: string; arrow: string; ex: string }> = {
+  slate: {
+    wrap: 'border-slate-200 bg-slate-50/80',
+    badge: 'bg-slate-200 text-slate-800',
+    arrow: 'bg-white border-slate-200 text-slate-700',
+    ex: 'bg-white border-slate-200 text-slate-700',
+  },
+  sky: {
+    wrap: 'border-sky-200 bg-sky-50/60',
+    badge: 'bg-sky-600 text-white',
+    arrow: 'bg-white border-sky-200 text-sky-800',
+    ex: 'bg-white border-sky-200 text-sky-900',
+  },
+  indigo: {
+    wrap: 'border-indigo-200 bg-indigo-50/60',
+    badge: 'bg-indigo-600 text-white',
+    arrow: 'bg-white border-indigo-200 text-indigo-800',
+    ex: 'bg-white border-indigo-200 text-indigo-900',
+  },
+  emerald: {
+    wrap: 'border-emerald-200 bg-emerald-50/60',
+    badge: 'bg-emerald-600 text-white',
+    arrow: 'bg-white border-emerald-200 text-emerald-800',
+    ex: 'bg-white border-emerald-200 text-emerald-900',
+  },
+  teal: {
+    wrap: 'border-teal-200 bg-teal-50/60',
+    badge: 'bg-teal-600 text-white',
+    arrow: 'bg-white border-teal-200 text-teal-800',
+    ex: 'bg-white border-teal-200 text-teal-900',
+  },
+  amber: {
+    wrap: 'border-amber-200 bg-amber-50/60',
+    badge: 'bg-amber-600 text-white',
+    arrow: 'bg-white border-amber-200 text-amber-900',
+    ex: 'bg-white border-amber-200 text-amber-950',
+  },
+  rose: {
+    wrap: 'border-rose-200 bg-rose-50/60',
+    badge: 'bg-rose-600 text-white',
+    arrow: 'bg-white border-rose-200 text-rose-800',
+    ex: 'bg-white border-rose-200 text-rose-900',
+  },
+};
+
+const GRID_COLORS: Record<VisualGridItem['color'], { card: string; badge: string }> = {
+  sky: { card: 'border-sky-200 bg-sky-50/50', badge: 'bg-sky-600 text-white' },
+  indigo: { card: 'border-indigo-200 bg-indigo-50/50', badge: 'bg-indigo-600 text-white' },
+  emerald: { card: 'border-emerald-200 bg-emerald-50/50', badge: 'bg-emerald-600 text-white' },
+  amber: { card: 'border-amber-200 bg-amber-50/50', badge: 'bg-amber-600 text-white' },
+  rose: { card: 'border-rose-200 bg-rose-50/50', badge: 'bg-rose-600 text-white' },
+  teal: { card: 'border-teal-200 bg-teal-50/50', badge: 'bg-teal-600 text-white' },
+};
+
+function SideCard({ side, isAr }: { side: SplitSide; isAr: boolean }) {
+  const tone = SIDE_TONES[side.tone];
+  return (
+    <div className={`rounded-2xl border p-4 sm:p-5 flex flex-col justify-between gap-3 ${tone.wrap}`}>
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className={`px-2.5 py-1 rounded-lg text-[11px] font-black tracking-wide ${tone.badge}`}>
+            {isAr ? side.badge_ar : side.badge_en}
+          </span>
+          <span className={`px-2.5 py-1 rounded-lg border text-[11px] font-extrabold ${tone.arrow}`}>
+            {isAr ? side.arrowLabel_ar : side.arrowLabel_en}
+          </span>
+        </div>
+
+        <h4 className="text-base font-black text-slate-900">
+          {isAr ? side.title_ar : side.title_en}
+        </h4>
+
+        <ul className="space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          {(isAr ? side.bullets_ar : side.bullets_en).map((b, i) => (
+            <li key={i} className="flex items-start gap-2">
+              <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
+              <span>{b}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className={`rounded-xl border px-3.5 py-2.5 text-xs font-semibold flex items-start gap-2 ${tone.ex}`}>
+        <Lightbulb className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+        <span>{isAr ? side.examples_ar : side.examples_en}</span>
+      </div>
+    </div>
+  );
 }
-
-interface RevisionStage {
-  id: '4-1' | '4-2' | '4-3' | '4-4';
-  badge: string;
-  color: string;
-  accentBg: string;
-  title_en: string;
-  title_ar: string;
-  anchor_en: string;
-  anchor_ar: string;
-  time_en: string;
-  time_ar: string;
-  chain_en: string[];
-  chain_ar: string[];
-  keyFacts_en: { label: string; detail: string }[];
-  keyFacts_ar: { label: string; detail: string }[];
-  questions: LinkedQuestion[];
-}
-
-const REVISION_STAGES: RevisionStage[] = [
-  {
-    id: '4-1',
-    badge: '4-1',
-    color: 'from-sky-600 to-cyan-600',
-    accentBg: 'bg-sky-50 border-sky-200 text-sky-900',
-    title_en: 'Media Types & Characteristics',
-    title_ar: 'أنواع الوسائط وخصائصها',
-    anchor_en: 'REACH — Pick the right channel & combine media by purpose',
-    anchor_ar: 'الوصول — اختر الوسيلة المناسبة وادمج الوسائط حسب الغرض',
-    time_en: '10 min',
-    time_ar: '10 دقائق',
-    chain_en: [
-      'One-Way (TV, Radio, Newspaper)',
-      'Two-Way (Website, SNS)',
-      'Website: 5 Strengths & 3 Constraints',
-      'Cross-Media Strategy',
-    ],
-    chain_ar: [
-      'اتصال أحادي (تلفزيون، راديو، صحيفة)',
-      'اتصال ثنائي (موقع إلكتروني، SNS)',
-      'الموقع: 5 نقاط قوة و 3 قيود',
-      'الدمج بين الوسائط حسب الغرض',
-    ],
-    keyFacts_en: [
-      {
-        label: 'One-Way vs. Two-Way',
-        detail:
-          'One-way flows sender → receiver only (TV, Radio, Newspaper). Two-way lets users respond, submit forms, comment, and share (Website, SNS).',
-      },
-      {
-        label: 'TV · Radio · Newspaper',
-        detail:
-          'TV = video + audio for mass reach; Radio = audio only (hands-free while moving/working); Newspaper = tangible print that works offline.',
-      },
-      {
-        label: 'Website 5 Strengths',
-        detail:
-          '(1) Diverse media, (2) Anytime updates, (3) Global reach, (4) Two-way interaction, (5) Browser-only (no installation needed).',
-      },
-      {
-        label: 'Website 3 Constraints',
-        detail:
-          '(1) Requires Internet, (2) Passive medium (users must actively search/visit it), (3) Display/speed varies by device & network.',
-      },
-      {
-        label: 'Cross-Media Pairing',
-        detail:
-          'Use TV or SNS to grab broad attention quickly, then direct visitors to the Website for structured details and two-way registration.',
-      },
-    ],
-    keyFacts_ar: [
-      {
-        label: 'أحادي الاتجاه مقابل ثنائي الاتجاه',
-        detail:
-          'الأحادي ينقل من المرسل إلى المستقبل فقط (تلفزيون، راديو، صحيفة). الثنائي يتيح استجابة المستخدم ومشاركته (الموقع الإلكتروني، SNS).',
-      },
-      {
-        label: 'التلفزيون · الراديو · الصحيفة',
-        detail:
-          'التلفزيون = فيديو + صوت لجمهور ضخم؛ الراديو = صوت فقط أثناء التنقل والعمل؛ الصحيفة = أثر مادي مطبوع يُقرأ بلا إنترنت.',
-      },
-      {
-        label: 'نقاط القوة الخمس للموقع',
-        detail:
-          '(1) تنوع الوسائط، (2) التحديث في أي وقت، (3) الوصول العالمي، (4) التفاعل ثنائي الاتجاه، (5) المتصفح فقط بلا تثبيت.',
-      },
-      {
-        label: 'القيود الثلاثة للموقع',
-        detail:
-          '(1) يتطلب اتصالاً بالإنترنت، (2) وسيلة سلبية (يجب أن يبحث المستخدم عنها)، (3) تفاوت العرض والسرعة باختلاف الأجهزة والشبكة.',
-      },
-      {
-        label: 'الدمج بين الوسائط',
-        detail:
-          'استخدم التلفزيون أو SNS لجذب الانتباه والوصول السريع، ثم وجّه الجمهور إلى الموقع الإلكتروني للتفاصيل والتسجيل التفاعلي.',
-      },
-    ],
-    questions: [
-      {
-        id: 'rev-41-1',
-        tag_en: 'Concept Check',
-        tag_ar: 'تحديد مفهوم',
-        q_en: 'Which medium remains physically printed and can be read without an Internet connection?',
-        q_ar: 'ما الوسيلة التي تبقى موجودة مادياً وتُقرأ دون اتصال بالإنترنت؟',
-        a_en: 'Newspaper (الصحيفة المطبوعة).',
-        a_ar: 'الصحيفة المطبوعة (Newspaper).',
-      },
-      {
-        id: 'rev-41-2',
-        tag_en: 'Comparison Trap',
-        tag_ar: 'مقارنة وزارية',
-        q_en: 'Compare TV and Radio in terms of senses used and communication direction.',
-        q_ar: 'قارن بين التلفزيون والراديو من حيث الحواس المستخدمة واتجاه الاتصال.',
-        a_en: 'TV delivers video + audio (sight & hearing); Radio delivers audio only (hearing, ideal while moving); both are one-way.',
-        a_ar: 'التلفزيون ينقل فيديو + صوت (السمع والبصر)؛ الراديو ينقل صوتاً فقط أثناء التنقل؛ وكلاهما أحادي الاتجاه.',
-      },
-      {
-        id: 'rev-41-3',
-        tag_en: 'Applied Scenario',
-        tag_ar: 'سؤال تطبيقي',
-        q_en: 'A school wants to announce an event widely to parents and let them register online. Which media mix fits best?',
-        q_ar: 'تريد مدرسة الإعلان عن فعالية لأولياء الأمور وإتاحة التسجيل الإلكتروني. ما مزيج الوسائط الأنسب؟',
-        a_en: 'Announce via SNS / local media for quick reach, and link to the School Website for full schedule + two-way registration form.',
-        a_ar: 'النشر عبر SNS / الإعلام للوصول السريع، مع رابط للموقع الإلكتروني لعرض التفاصيل الكاملة ونموذج التسجيل ثنائي الاتجاه.',
-      },
-    ],
-  },
-  {
-    id: '4-2',
-    badge: '4-2',
-    color: 'from-indigo-600 to-violet-600',
-    accentBg: 'bg-indigo-50 border-indigo-200 text-indigo-900',
-    title_en: 'UCD, Wireframe & CRAP Principles',
-    title_ar: 'التصميم المتمركز حول المستخدم ومبادئ CRAP',
-    anchor_en: 'CLARITY — Persona → Wireframe → CRAP → Usability & Accessibility',
-    anchor_ar: 'الوضوح — الشخصية ← المخطط الهيكلي ← CRAP ← قابلية الاستخدام وإمكانية الوصول',
-    time_en: '12 min',
-    time_ar: '12 دقيقة',
-    chain_en: [
-      '1. Persona (Who is the user?)',
-      '2. Wireframe (Grayscale structure)',
-      '3. CRAP (Contrast, Repetition, Alignment, Proximity)',
-      '4. UCD (Usability + Accessibility)',
-    ],
-    chain_ar: [
-      '1. الشخصية Persona (من المستخدم؟)',
-      '2. المخطط الهيكلي Wireframe (بلا ألوان)',
-      '3. مبادئ CRAP الأربعة',
-      '4. أهداف UCD (قابلية الاستخدام + إمكانية الوصول)',
-    ],
-    keyFacts_en: [
-      {
-        label: 'Persona (Who?)',
-        detail:
-          'Research-based archetype of the target user (goals, device, pain points) defined BEFORE designing—avoids designing by developer taste.',
-      },
-      {
-        label: 'Wireframe (Where?)',
-        detail:
-          'Black, white, and gray skeleton focusing on layout and priority before colors/fonts. Core regions: Header, Navigation, Main Content, Footer.',
-      },
-      {
-        label: 'CRAP Principles',
-        detail:
-          'Contrast (highlight key elements), Repetition (consistent colors/fonts/buttons), Alignment (clean visual lines; Arabic RTL = Right, English LTR = Left), Proximity (group related items, separate unrelated ones).',
-      },
-      {
-        label: 'Usability vs. Accessibility',
-        detail:
-          'Usability = easy & efficient task completion. Accessibility = usable by EVERYONE (elderly, low vision, disabilities) via high contrast, readable fonts, Alt Text, and screen-reader structure.',
-      },
-    ],
-    keyFacts_ar: [
-      {
-        label: 'شخصية المستخدم Persona (من؟)',
-        detail:
-          'نموذج افتراضي قائم على البحث يحدد أهداف المستخدم وتحدياته قبل التصميم، لمنع التصميم حسب ذوق المبرمج الشخصي.',
-      },
-      {
-        label: 'المخطط الهيكلي Wireframe (أين؟)',
-        detail:
-          'هيكل بالأبيض والأسود والرمادي يركز على الترتيب والأولوية قبل الألوان. مكوناته: Header (الرأس)، Navigation (القائمة)، Main Content (المحتوى)، Footer (التذييل).',
-      },
-      {
-        label: 'مبادئ CRAP الأربعة',
-        detail:
-          'التباين (إبراز المهم)، التكرار (توحيد الألوان والخطوط والأزرار)، المحاذاة (خطوط بصرية منتظمة: العربية RTL لليمين والإنجليزية LTR لليسار)، التقارب (تجميع المرتبط وفصل غير المرتبط).',
-      },
-      {
-        label: 'قابلية الاستخدام مقابل إمكانية الوصول',
-        detail:
-          'قابلية الاستخدام = سهولة إنجاز المهام. إمكانية الوصول = إتاحة الموقع للجميع (كبار السن، ضعاف البصر، ذوي الإعاقات) عبر التباين القوي، الخط الواضح، والنص البديل.',
-      },
-    ],
-    questions: [
-      {
-        id: 'rev-42-1',
-        tag_en: 'Spot the Violation',
-        tag_ar: 'اكتشف الخطأ',
-        q_en: 'On a form, each field label sits closer to the previous box than to its own input box. Which CRAP principle was broken?',
-        q_ar: 'في نموذج تسجيل، يظهر عنوان الحقل أقرب إلى المربع السابق من مربعه الخاص. أي مبدأ من CRAP تم انتهاكه؟',
-        a_en: 'Proximity (التقارب) — related labels and inputs must be grouped closely together.',
-        a_ar: 'التقارب (Proximity) — يجب تقريب العناصر المرتبطة معاً وفصلها عن غيرها.',
-      },
-      {
-        id: 'rev-42-2',
-        tag_en: 'Dual Violation',
-        tag_ar: 'مخالفة مزدوجة',
-        q_en: 'Light-gray text on a white "Submit" button violates which two concepts?',
-        q_ar: 'نص رمادي فاتح على خلفية بيضاء في زر «إرسال» ينتهك أي مفهومين معاً؟',
-        a_en: 'Contrast (التباين) and Accessibility (إمكانية الوصول).',
-        a_ar: 'التباين (Contrast) وإمكانية الوصول (Accessibility).',
-      },
-      {
-        id: 'rev-42-3',
-        tag_en: 'UCD Workflow',
-        tag_ar: 'تكامل المراحل',
-        q_en: 'Explain how Persona, Wireframe, and CRAP integrate into UCD.',
-        q_ar: 'اشرح كيف يتكامل Persona و Wireframe و CRAP في التصميم المتمركز حول المستخدم (UCD).',
-        a_en: 'Persona defines who the user is & needs → Wireframe organizes placement without color clutter → CRAP provides visual clarity & consistency for Usability and Accessibility.',
-        a_ar: 'Persona تحدد من المستخدم واحتياجاته ← Wireframe يرتب الأولويات بلا تشتيت لوني ← CRAP يحقق الوضوح والتنظيم وسهولة الاستخدام للجميع.',
-      },
-    ],
-  },
-  {
-    id: '4-3',
-    badge: '4-3',
-    color: 'from-emerald-600 to-teal-600',
-    accentBg: 'bg-emerald-50 border-emerald-200 text-emerald-900',
-    title_en: 'Analytics & Website Evaluation',
-    title_ar: 'التحليل وتقييم المواقع',
-    anchor_en: 'EVIDENCE — Quantitative ("What/Where") + Qualitative ("Why")',
-    anchor_ar: 'الدليل — البيانات الكمية («ماذا/أين») + البيانات النوعية («لماذا»)',
-    time_en: '12 min',
-    time_ar: '12 دقيقة',
-    chain_en: [
-      'Quantitative: PV, Bounce Rate, CVR',
-      'Tool-Definition & Page-Goal Caution',
-      'Qualitative: Usability Testing & Interviews',
-      'Heuristic Evaluation (3 UI Perspectives)',
-    ],
-    chain_ar: [
-      'الكمية: PV، معدل الارتداد، CVR',
-      'الحذر في تعريف الأداة وهدف الصفحة',
-      'النوعية: اختبار قابلية الاستخدام والمقابلات',
-      'التقييم الإرشادي (قواعد واجهة المستخدم الثلاث)',
-    ],
-    keyFacts_en: [
-      {
-        label: '3 Web Analytics Indicators (p. 90)',
-        detail:
-          'PV (Page View) = total page views (measures exposure/reach). Bounce Rate = % of visits leaving after 1st page (expectation match). CVR (Conversion Rate) = % of visits achieving a target action like purchase/sign-up (measures business results/profits).',
-      },
-      {
-        label: 'Bounce Rate Exam Caution',
-        detail:
-          'High Bounce Rate is NOT always bad (e.g., on a Contact page, a user gets the phone number and leaves satisfied). Always check the analytics tool’s exact definition.',
-      },
-      {
-        label: 'Qualitative Evaluation ("Why")',
-        detail:
-          'Usability Testing & Interviews watch/ask real users to uncover why they struggle. Heuristic Evaluation uses experts to check UI guidelines early and fast.',
-      },
-      {
-        label: 'Why Combine Both?',
-        detail:
-          'Quantitative numbers show what is happening and where users drop off; qualitative feedback explains why—much more reliable than designer personal opinion.',
-      },
-    ],
-    keyFacts_ar: [
-      {
-        label: 'مؤشرات التحليل الثلاثة (ص 90)',
-        detail:
-          'PV (مشاهدات الصفحة) = إجمالي مرات العرض (الانتشار). معدل الارتداد (Bounce Rate) = نسبة المغادرة بعد الصفحة الأولى فقط. معدل التحويل (CVR) = نسبة من حققوا الإجراء المستهدف كالشراء أو التسجيل (الأرباح والنتائج).',
-      },
-      {
-        label: 'تنبيه مهم حول معدل الارتداد',
-        detail:
-          'الارتفاع ليس سلبياً دائماً (مثلاً في صفحة «اتصل بنا» يجد الزائر الرقم ويغادر راضياً). ويجب دائماً مراجعة تعريف أداة التحليل المستخدمة لأن الحساب يختلف بين الأدوات.',
-      },
-      {
-        label: 'التقييم النوعي («لماذا»)',
-        detail:
-          'اختبار قابلية الاستخدام والمقابلات تراقب مستخدمين حقيقيين لمعرفة سبب التعثر. التقييم الإرشادي (Heuristic Evaluation) يفحص فيه خبراء الواجهة وفق قواعد إرشادية مبكراً وبسرعة.',
-      },
-      {
-        label: 'لماذا ندمج الكمي والنوعي؟',
-        detail:
-          'الأرقام الكمية تكشف أين توجد الفجوة، والأساليب النوعية تفسر السبب؛ وهذا أدق من الاعتماد على الآراء الشخصية للمصمم.',
-      },
-    ],
-    questions: [
-      {
-        id: 'rev-43-1',
-        tag_en: 'Indicator Selection',
-        tag_ar: 'اختيار المؤشر',
-        q_en: 'Which web analytics indicator directly measures how much an e-commerce site contributes to business results and profits?',
-        q_ar: 'أي مؤشر من تحليلات الويب يقيس مباشرةً مساهمة الموقع في النتائج والأرباح (إتمام الشراء أو التسجيل)؟',
-        a_en: 'Conversion Rate (CVR — معدل التحويل).',
-        a_ar: 'معدل التحويل (Conversion Rate — CVR).',
-      },
-      {
-        id: 'rev-43-2',
-        tag_en: 'Bounce Rate Context',
-        tag_ar: 'تفسير معدل الارتداد',
-        q_en: 'A site receives many visits, but most leave after viewing only the first page. Which metric flags this, and how do you find the reason?',
-        q_ar: 'يستقبل موقع زيارات كثيرة لكن معظمها يغادر بعد الصفحة الأولى. ما المؤشر الذي يكشف ذلك، وكيف نعرف السبب؟',
-        a_en: 'Bounce Rate flags the single-page exits; Usability Testing or user interviews uncover why.',
-        a_ar: 'معدل الارتداد (Bounce Rate) يكشف المشكلة، واختبار قابلية الاستخدام أو المقابلات تكشف السبب.',
-      },
-      {
-        id: 'rev-43-3',
-        tag_en: 'Method ID',
-        tag_ar: 'تحديد الأسلوب',
-        q_en: 'Two UX experts inspect a UI against usability guidelines before launch. What is this method called?',
-        q_ar: 'قام خبيرا تصميم بفحص الواجهة وفق قواعد سهولة الاستخدام قبل الإطلاق. ما اسم هذا الأسلوب؟',
-        a_en: 'Heuristic Evaluation (التقييم الإرشادي).',
-        a_ar: 'التقييم الإرشادي (Heuristic Evaluation).',
-      },
-    ],
-  },
-  {
-    id: '4-4',
-    badge: '4-4',
-    color: 'from-amber-600 to-orange-600',
-    accentBg: 'bg-amber-50 border-amber-200 text-amber-900',
-    title_en: 'Continuous Improvement',
-    title_ar: 'التحسين المستمر',
-    anchor_en: 'ITERATE — Websites never end at launch (PDCA · Design Thinking · A/B)',
-    anchor_ar: 'التكرار — الموقع لا ينتهي عند الإطلاق (PDCA · التفكير التصميمي · A/B)',
-    time_en: '10 min',
-    time_ar: '10 دقائق',
-    chain_en: [
-      'PDCA (Plan → Do → Check → Act)',
-      'Design Thinking (5 Non-Linear Modes)',
-      'A/B Testing (1 Element + Sufficient Data)',
-      'Compare All 3 Frameworks',
-    ],
-    chain_ar: [
-      'دورة PDCA (خطط ← نفذ ← تحقق ← تصرف)',
-      'التفكير التصميمي (5 مراحل غير خطية)',
-      'اختبار A/B (عنصر واحد + بيانات كافية)',
-      'المقارنة بين الأدوات الثلاث',
-    ],
-    keyFacts_en: [
-      {
-        label: 'PDCA Cycle (4 Repeating Steps)',
-        detail:
-          'Plan (set goal/plan) → Do (implement) → Check (measure vs. goal) → Act (standardize if successful or adjust for next cycle). Never stops after 1 round!',
-      },
-      {
-        label: 'Design Thinking (5 Non-Linear Modes)',
-        detail:
-          'Empathize → Define → Ideate → Prototype → Test. Non-linear: insights from Prototype or Test frequently loop back to Empathize, Define, or Ideate.',
-      },
-      {
-        label: 'A/B Testing (2 Strict Rules)',
-        detail:
-          'Compares Version A vs. Version B using live user data. Rules: (1) Change ONLY ONE element at a time; (2) Wait for sufficient data before deciding.',
-      },
-    ],
-    keyFacts_ar: [
-      {
-        label: 'دورة PDCA (4 خطوات متكررة)',
-        detail:
-          'Plan (خطط) ← Do (نفذ) ← Check (تحقق بالقياس) ← Act (تصرف بتوحيد النجاح أو التعديل لدورة جديدة). لا تكتمل أبداً بعد مرة واحدة!',
-      },
-      {
-        label: 'التفكير التصميمي (5 مراحل غير خطية)',
-        detail:
-          'التعاطف (Empathize) ← التعريف (Define) ← توليد الأفكار (Ideate) ← النماذج الأولية (Prototype) ← الاختبار (Test). غير خطي: يمكن العودة من الاختبار لأي مرحلة سابقة.',
-      },
-      {
-        label: 'اختبار A/B (شرطان صارمان)',
-        detail:
-          'يقارن نسختين A و B ببيانات حقيقية. الشرطان: (1) تغيير عنصر واحد فقط في المرة؛ (2) اتخاذ القرار فقط بعد جمع بيانات كافية.',
-      },
-    ],
-    questions: [
-      {
-        id: 'rev-44-1',
-        tag_en: 'True / False Traps',
-        tag_ar: 'فخاخ الصح والخطأ',
-        q_en: 'Check: (a) "PDCA completes after one execution." (b) "Design Thinking must move strictly in one direction." (c) "A/B testing changes one element at a time."',
-        q_ar: 'صح أم خطأ: (أ) تكتمل PDCA بعد تنفيذ واحد. (ب) التفكير التصميمي يسير في اتجاه واحد دائماً. (ج) في اختبار A/B نغير عنصراً واحداً فقط.',
-        a_en: '(a) False — PDCA repeats continuously. (b) False — Design Thinking is non-linear. (c) True.',
-        a_ar: '(أ) خطأ — تتكرر باستمرار. (ب) خطأ — مسار غير خطي مرن. (ج) صح.',
-      },
-      {
-        id: 'rev-44-2',
-        tag_en: 'Experiment Flaw',
-        tag_ar: 'خطأ منهجي',
-        q_en: 'A designer changed button color, headline, and image in Variant B and stopped after 10 visitors. State 2 scientific errors.',
-        q_ar: 'غيّر مصمم لون الزر والعنوان والصورة معاً في النسخة B وأوقف الاختبار بعد 10 زوار. ما الخطآن؟',
-        a_en: '(1) Changed multiple elements at once (unclear what caused the effect); (2) Decided prematurely without sufficient sample data.',
-        a_ar: '(1) تغيير أكثر من عنصر يمنع معرفة السبب الحقيقي؛ (2) التسرع قبل جمع بيانات كافية.',
-      },
-      {
-        id: 'rev-44-3',
-        tag_en: 'Applied PDCA + A/B',
-        tag_ar: 'ربط 4-3 و 4-4',
-        q_en: 'An online shop’s "Buy" button is rarely clicked. How do you improve it using PDCA and A/B testing?',
-        q_ar: 'زر «الشراء» في متجر إلكتروني نادر النقر. كيف تحسّنه باستخدام PDCA واختبار A/B؟',
-        a_en: 'Plan: lift Buy clicks/CVR → Do: run A/B test changing ONLY button color/contrast → Check: measure click rate & CVR after sufficient data → Act: adopt winner and iterate.',
-        a_ar: 'Plan: رفع النقر/CVR ← Do: اختبار A/B بتغيير لون الزر فقط ← Check: قياس النقر و CVR بعد بيانات كافية ← Act: اعتماد الأفضل وتكرار الدورة.',
-      },
-    ],
-  },
-];
-
-const EXAM_TRAPS = [
-  {
-    en: 'Newspaper vs. Website: Newspaper = offline & physically printed; Website = two-way & requires Internet.',
-    ar: 'الصحيفة مقابل الموقع: الصحيفة مادية وتُقرأ بلا إنترنت؛ الموقع ثنائي الاتجاه ويتطلب إنترنت.',
-  },
-  {
-    en: 'Wireframe Color Trap: Wireframes are intentionally grayscale (no final colors) so layout & priority come first.',
-    ar: 'ألوان المخطط الهيكلي: يُرسم بالأبيض والأسود والرمادي عمداً للتركيز على البنية قبل الألوان.',
-  },
-  {
-    en: 'Alignment Direction: Arabic interfaces align Right (RTL); English interfaces align Left (LTR).',
-    ar: 'اتجاه المحاذاة: العربية تُحاذى لليمين (RTL) والإنجليزية لليسار (LTR).',
-  },
-  {
-    en: 'Contrast + Accessibility: Low text contrast violates both CRAP (Contrast) and UCD (Accessibility).',
-    ar: 'التباين وإمكانية الوصول: ضعف تباين النص يضر بكل من مبدأ التباين (CRAP) وإمكانية الوصول (UCD).',
-  },
-  {
-    en: 'High Bounce Rate Trap: Not always bad — interpret by page goal AND check the analytics tool’s definition.',
-    ar: 'فخ معدل الارتداد: ارتفاعه ليس سلبياً دائماً؛ فسّره حسب هدف الصفحة وتعريف أداة التحليل.',
-  },
-  {
-    en: 'CVR vs. PV Trap: PV counts page exposures; CVR measures completion of target actions (purchase/sign-up).',
-    ar: 'PV مقابل CVR: مؤشر PV يقيس مرات عرض الصفحة؛ بينما CVR يقيس تحقق الهدف الفعلي (الشراء/التسجيل).',
-  },
-  {
-    en: 'Design Thinking Flow: Know the 5 names in order (Empathize → Define → Ideate → Prototype → Test), AND remember it is non-linear.',
-    ar: 'التفكير التصميمي: احفظ المراحل الخمس بالترتيب وتذكّر أنه مسار مرن غير خطي.',
-  },
-  {
-    en: 'A/B Testing Rules: Never change 2+ elements at once, and never decide before collecting sufficient data.',
-    ar: 'اختبار A/B: لا تغيّر أكثر من عنصر واحد في المرة، ولا تحكم قبل جمع بيانات كافية.',
-  },
-];
 
 export default function Chapter4MasterRevision() {
   const { lang } = React.useContext(AppContext);
@@ -489,14 +133,14 @@ export default function Chapter4MasterRevision() {
 
   const visibleStages =
     activeStage === 'ALL'
-      ? REVISION_STAGES
-      : REVISION_STAGES.filter((s) => s.id === activeStage);
+      ? CH4_MASTER_STAGES
+      : CH4_MASTER_STAGES.filter((s) => s.id === activeStage);
 
   const toggleReveal = (id: string) =>
     setRevealed((prev) => ({ ...prev, [id]: !prev[id] }));
 
   return (
-    <div dir={dir(lang)} className="min-h-screen bg-slate-50 text-slate-900 pb-20 print:bg-white">
+    <div dir={dir(lang)} className="min-h-screen bg-slate-50 text-slate-900 pb-24 print:bg-white">
       {/* Hero Header */}
       <div className="bg-gradient-to-br from-slate-900 via-teal-950 to-indigo-950 text-white border-b border-white/10 print:hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-7">
@@ -543,8 +187,8 @@ export default function Chapter4MasterRevision() {
           </h1>
           <p className="text-teal-100/80 text-sm mt-1.5 max-w-3xl">
             {t(
-              'Strictly aligned with the Ministry Textbook & Assessments: connect all 4 lessons in sequence, master every concept-to-question link, and dodge top exam traps.',
-              'ملتزمة 100% بمحتوى كتاب الوزارة والتقييمات: اربط الدروس الأربعة في تسلسل واحد، راجع كل مفهوم مع سؤاله الامتحاني، وتجنب أشهر الفخاخ.',
+              'Visual comparisons, Ministry tables, concrete real-life examples, and linked exam questions across all 4 lessons — strictly within Ministry scope.',
+              'مقارنات بصرية واضحة، جداول كتاب الوزارة، أمثلة واقعية ملموسة، وأسئلة امتحانية مرتبطة بكل مفهوم — ملتزمة 100% بمنهج الوزارة.',
               lang
             )}
           </p>
@@ -653,123 +297,229 @@ export default function Chapter4MasterRevision() {
         </div>
 
         {/* Stages Content */}
-        <div className="space-y-6">
-          {visibleStages.map((stage) => (
-            <motion.section
-              key={stage.id}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="rounded-3xl bg-white border border-slate-200 shadow-sm overflow-hidden"
-            >
-              {/* Stage Header */}
-              <div className={`bg-gradient-to-r ${stage.color} text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3`}>
-                <div>
-                  <div className="flex items-center gap-2 text-xs font-bold opacity-90 mb-1">
-                    <span className="px-2 py-0.5 rounded bg-white/20">{stage.badge}</span>
-                    <span>•</span>
-                    <span>{isAr ? stage.time_ar : stage.time_en}</span>
+        <div className="space-y-8">
+          {visibleStages.map((stage) => {
+            const callout = isAr ? stage.callout_ar : stage.callout_en;
+            return (
+              <motion.section
+                key={stage.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="rounded-3xl bg-white border border-slate-200 shadow-sm overflow-hidden"
+              >
+                {/* Stage Header */}
+                <div className={`bg-gradient-to-r ${stage.gradient} text-white px-6 py-5 flex flex-wrap items-center justify-between gap-3`}>
+                  <div>
+                    <div className="flex items-center gap-2 text-xs font-bold opacity-90 mb-1">
+                      <span className="px-2.5 py-0.5 rounded-md bg-white/20 font-black">{stage.badge}</span>
+                      <span>•</span>
+                      <span>{isAr ? stage.time_ar : stage.time_en}</span>
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-black">
+                      {isAr ? stage.title_ar : stage.title_en}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-white/90 mt-0.5">
+                      {isAr ? stage.anchor_ar : stage.anchor_en}
+                    </p>
                   </div>
-                  <h3 className="text-xl font-black">
-                    {isAr ? stage.title_ar : stage.title_en}
-                  </h3>
-                  <p className="text-xs text-white/90 mt-0.5">
-                    {isAr ? stage.anchor_ar : stage.anchor_en}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => navigate(`/lesson/${stage.id}`)}
-                  className="px-3.5 py-2 rounded-xl bg-white text-slate-900 text-xs font-black hover:bg-slate-100 transition-colors cursor-pointer print:hidden"
-                >
-                  {t(`Open Lesson ${stage.id}`, `فتح شرح الدرس ${stage.id}`, lang)}
-                </button>
-              </div>
-
-              <div className="p-5 sm:p-6 space-y-5">
-                {/* Concept Chain */}
-                <div className="flex flex-wrap items-center gap-2">
-                  {(isAr ? stage.chain_ar : stage.chain_en).map((step, idx, arr) => (
-                    <React.Fragment key={idx}>
-                      <span className={`px-3 py-1.5 rounded-xl border text-xs font-bold ${stage.accentBg}`}>
-                        {step}
-                      </span>
-                      {idx < arr.length - 1 && (
-                        <ArrowRight className={`w-4 h-4 text-slate-400 ${isAr ? 'rotate-180' : ''}`} />
-                      )}
-                    </React.Fragment>
-                  ))}
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/lesson/${stage.id}`)}
+                    className="px-4 py-2 rounded-xl bg-white text-slate-900 text-xs font-black hover:bg-slate-100 transition-colors cursor-pointer print:hidden"
+                  >
+                    {t(`Open Lesson ${stage.id}`, `فتح شرح الدرس ${stage.id}`, lang)}
+                  </button>
                 </div>
 
-                {/* Key Facts */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {(isAr ? stage.keyFacts_ar : stage.keyFacts_en).map((fact, idx) => (
-                    <div
-                      key={idx}
-                      className="rounded-2xl bg-slate-50 border border-slate-200 p-4"
-                    >
-                      <div className="font-black text-sm text-slate-900 mb-1 flex items-center gap-1.5">
-                        <Layers className="w-4 h-4 text-teal-600 shrink-0" />
-                        <span>{fact.label}</span>
+                <div className="p-5 sm:p-6 space-y-6">
+                  {/* Concept Sequence Breadcrumb */}
+                  <div className="flex flex-wrap items-center gap-2 bg-slate-50 border border-slate-200 rounded-2xl p-3">
+                    {(isAr ? stage.sequenceSteps_ar : stage.sequenceSteps_en).map((step, idx, arr) => (
+                      <React.Fragment key={idx}>
+                        <span className={`px-3 py-1 rounded-xl bg-white border border-slate-200 text-xs font-extrabold ${stage.accentText}`}>
+                          {step}
+                        </span>
+                        {idx < arr.length - 1 && (
+                          <ArrowRight className={`w-4 h-4 text-slate-400 ${isAr ? 'rotate-180' : ''}`} />
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </div>
+
+                  {/* Side-by-Side Split Comparisons */}
+                  {stage.splitComparisons.map((comp, ci) => (
+                    <div key={ci} className="space-y-3">
+                      <h4 className="text-sm sm:text-base font-black text-slate-900 flex items-center gap-2">
+                        <Layers className="w-4 h-4 text-teal-600" />
+                        <span>{isAr ? comp.title_ar : comp.title_en}</span>
+                      </h4>
+                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <SideCard side={comp.left} isAr={isAr} />
+                        <SideCard side={comp.right} isAr={isAr} />
                       </div>
-                      <p className="text-xs text-slate-700 leading-relaxed">{fact.detail}</p>
                     </div>
                   ))}
-                </div>
 
-                {/* Linked Exam Questions */}
-                <div className="pt-2">
-                  <div className="flex items-center gap-2 text-sm font-black text-slate-900 mb-3">
-                    <HelpCircle className="w-4 h-4 text-indigo-600" />
-                    <span>{t('Linked Exam Questions (Click to Reveal)', 'الأسئلة الامتحانية المرتبطة (اضغط لإظهار الإجابة)', lang)}</span>
-                  </div>
-                  <div className="space-y-2.5">
-                    {stage.questions.map((q) => {
-                      const isOpen = !!revealed[q.id];
-                      return (
-                        <div
-                          key={q.id}
-                          className="rounded-2xl border border-slate-200 bg-white p-4"
-                        >
-                          <div className="flex flex-wrap items-start justify-between gap-2">
-                            <div className="space-y-1 flex-1">
-                              <span className="inline-block text-[10px] font-black uppercase px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">
-                                {isAr ? q.tag_ar : q.tag_en}
-                              </span>
-                              <p className="text-sm font-bold text-slate-900">
-                                {isAr ? q.q_ar : q.q_en}
-                              </p>
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => toggleReveal(q.id)}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer print:hidden"
+                  {/* Visual Grid (CRAP / Heuristic Perspectives / Design Thinking) */}
+                  {stage.gridItems && stage.gridItems.length > 0 && (
+                    <div className="space-y-3">
+                      <h4 className="text-sm sm:text-base font-black text-slate-900 flex items-center gap-2">
+                        <Sparkles className="w-4 h-4 text-indigo-600" />
+                        <span>{isAr ? stage.gridTitle_ar : stage.gridTitle_en}</span>
+                      </h4>
+                      <div className={`grid grid-cols-1 sm:grid-cols-2 ${stage.gridItems.length >= 5 ? 'lg:grid-cols-5' : stage.gridItems.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-3`}>
+                        {stage.gridItems.map((item) => {
+                          const gTone = GRID_COLORS[item.color];
+                          return (
+                            <div
+                              key={item.code}
+                              className={`rounded-2xl border p-4 flex flex-col justify-between gap-3 ${gTone.card}`}
                             >
-                              <Eye className="w-3.5 h-3.5" />
-                              <span>{isOpen ? t('Hide', 'إخفاء', lang) : t('Answer', 'الإجابة', lang)}</span>
-                            </button>
-                          </div>
+                              <div>
+                                <div className="flex items-center gap-2.5 mb-2">
+                                  <span className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${gTone.badge}`}>
+                                    {item.code}
+                                  </span>
+                                  <h5 className="font-black text-sm text-slate-900 leading-snug">
+                                    {isAr ? item.title_ar : item.title_en}
+                                  </h5>
+                                </div>
+                                <p className="text-xs text-slate-700 leading-relaxed">
+                                  {isAr ? item.desc_ar : item.desc_en}
+                                </p>
+                              </div>
+                              <div className="rounded-xl bg-white/90 border border-black/5 px-3 py-2 text-[11px] font-semibold text-slate-700">
+                                {isAr ? item.example_ar : item.example_en}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
 
-                          <AnimatePresence>
-                            {isOpen && (
-                              <motion.div
-                                initial={{ opacity: 0, height: 0 }}
-                                animate={{ opacity: 1, height: 'auto' }}
-                                exit={{ opacity: 0, height: 0 }}
-                                className="mt-3 pt-3 border-t border-slate-100 text-xs sm:text-sm text-emerald-900 bg-emerald-50/70 rounded-xl p-3 flex items-start gap-2"
+                  {/* Structured Comparison Tables */}
+                  {stage.tables.map((tbl, ti) => (
+                    <div key={ti} className="space-y-2.5">
+                      <h4 className="text-sm sm:text-base font-black text-slate-900 flex items-center gap-2">
+                        <Table2 className="w-4 h-4 text-teal-600" />
+                        <span>{isAr ? tbl.title_ar : tbl.title_en}</span>
+                      </h4>
+                      <div className="overflow-x-auto rounded-2xl border border-slate-200">
+                        <table className="w-full text-xs sm:text-sm text-start border-collapse">
+                          <thead>
+                            <tr className="bg-slate-900 text-white">
+                              {(isAr ? tbl.headers_ar : tbl.headers_en).map((h, hi) => (
+                                <th key={hi} className="py-3 px-4 font-black text-start whitespace-nowrap">
+                                  {h}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {tbl.rows.map((r, ri) => (
+                              <tr
+                                key={ri}
+                                className={`border-t border-slate-200 ${
+                                  r.highlight ? 'bg-teal-50/70 font-semibold' : ri % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'
+                                }`}
                               >
-                                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                                <span className="font-semibold">{isAr ? q.a_ar : q.a_en}</span>
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </div>
-                      );
-                    })}
+                                {(isAr ? r.cells_ar : r.cells_en).map((cell, ci) => (
+                                  <td key={ci} className="py-3 px-4 text-slate-800 align-top">
+                                    {ci === 0 ? <span className="font-black text-slate-900">{cell}</span> : cell}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  ))}
+
+                  {/* Stage Callout */}
+                  {callout && (
+                    <div
+                      className={`rounded-2xl border p-4 flex items-start gap-3 ${
+                        callout.tone === 'amber'
+                          ? 'bg-amber-50 border-amber-200 text-amber-950'
+                          : callout.tone === 'rose'
+                            ? 'bg-rose-50 border-rose-200 text-rose-950'
+                            : 'bg-teal-50 border-teal-200 text-teal-950'
+                      }`}
+                    >
+                      <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5 text-amber-600" />
+                      <div>
+                        <div className="font-black text-sm mb-0.5">{callout.title}</div>
+                        <p className="text-xs sm:text-sm leading-relaxed">{callout.body}</p>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Linked Exam Questions */}
+                  <div className="pt-2 border-t border-slate-100">
+                    <div className="flex items-center gap-2 text-sm font-black text-slate-900 mb-3">
+                      <HelpCircle className="w-4 h-4 text-indigo-600" />
+                      <span>
+                        {t(
+                          'Linked Exam Questions (Click Answer to Verify)',
+                          'الأسئلة الامتحانية المرتبطة (اضغط لإظهار الإجابة والتعليل)',
+                          lang
+                        )}
+                      </span>
+                    </div>
+                    <div className="space-y-3">
+                      {stage.questions.map((q) => {
+                        const isOpen = !!revealed[q.id];
+                        return (
+                          <div key={q.id} className="rounded-2xl border border-slate-200 bg-slate-50/50 p-4">
+                            <div className="flex flex-wrap items-start justify-between gap-2">
+                              <div className="space-y-1 flex-1">
+                                <span className="inline-block text-[10px] font-black uppercase px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">
+                                  {isAr ? q.tag_ar : q.tag_en}
+                                </span>
+                                <p className="text-sm font-bold text-slate-900">
+                                  {isAr ? q.q_ar : q.q_en}
+                                </p>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => toggleReveal(q.id)}
+                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer print:hidden"
+                              >
+                                <Eye className="w-3.5 h-3.5" />
+                                <span>{isOpen ? t('Hide', 'إخفاء', lang) : t('Show Answer', 'إظهار الإجابة', lang)}</span>
+                              </button>
+                            </div>
+
+                            <AnimatePresence>
+                              {isOpen && (
+                                <motion.div
+                                  initial={{ opacity: 0, height: 0 }}
+                                  animate={{ opacity: 1, height: 'auto' }}
+                                  exit={{ opacity: 0, height: 0 }}
+                                  className="mt-3 space-y-2 overflow-hidden"
+                                >
+                                  <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs sm:text-sm text-emerald-950 flex items-start gap-2">
+                                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                                    <span className="font-bold">{isAr ? q.a_ar : q.a_en}</span>
+                                  </div>
+                                  <div className="rounded-xl bg-white border border-slate-200 p-3 text-xs text-slate-600 flex items-start gap-2">
+                                    <Lightbulb className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                                    <span>{isAr ? q.why_ar : q.why_en}</span>
+                                  </div>
+                                </motion.div>
+                              )}
+                            </AnimatePresence>
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
-              </div>
-            </motion.section>
-          ))}
+              </motion.section>
+            );
+          })}
         </div>
 
         {/* Cross-Lesson Combined Scenario */}
@@ -848,7 +598,7 @@ export default function Chapter4MasterRevision() {
           </button>
           {showTraps && (
             <div className="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-3">
-              {EXAM_TRAPS.map((trap, i) => (
+              {CH4_EXAM_TRAPS.map((trap, i) => (
                 <div
                   key={i}
                   className="rounded-2xl border border-rose-100 bg-rose-50/30 p-3.5 flex items-start gap-2.5 text-xs sm:text-sm text-slate-800"
