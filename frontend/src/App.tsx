@@ -39,6 +39,7 @@ import Chapter3ReviewBooklet from './Chapter3ReviewBooklet';
 import Chapter4Practice from './Chapter4Practice';
 import Chapter4RealQuiz from './Chapter4RealQuiz';
 import Chapter4ReviewBooklet from './Chapter4ReviewBooklet';
+import Chapter4MasterRevision from './Chapter4MasterRevision';
 import SprixArrayInteractive from './SprixArrayInteractive';
 import Lesson1BookletPdf from './Lesson1BookletPdf';
 import Lesson2BookletPdf from './Lesson2BookletPdf';
@@ -1033,6 +1034,14 @@ function StudentDashboard() {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          onClick={() => navigate('/chapter4-revision')}
+                          className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-teal-600 hover:opacity-95 text-white text-xs font-black shadow-md shadow-sky-600/20 transition-all flex items-center gap-2 cursor-pointer"
+                        >
+                          <Layers size={15} />
+                          <span>{t('Master Revision Map', 'خريطة المراجعة الشاملة', lang)}</span>
+                        </button>
+
                         <button
                           onClick={() => navigate('/chapter4-practice')}
                           className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-600 to-indigo-600 hover:opacity-95 text-white text-xs font-black shadow-md shadow-teal-600/20 transition-all flex items-center gap-2 cursor-pointer"
@@ -4009,6 +4018,7 @@ function StudentDashboard() {
                               <Route path="/chapter4-practice" element={<Protected><Chapter4Practice /></Protected>} />
                               <Route path="/chapter4-quiz" element={<Protected><Chapter4RealQuiz /></Protected>} />
                               <Route path="/chapter4-review" element={<Protected><Chapter4ReviewBooklet /></Protected>} />
+                              <Route path="/chapter4-revision" element={<Protected><Chapter4MasterRevision /></Protected>} />
                               <Route path="/sprix-arrays" element={<Protected><SprixArrayInteractive /></Protected>} />
                               <Route path="/python-review" element={<Protected><PythonReview /></Protected>} />
                             </Routes>
